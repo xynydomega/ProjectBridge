@@ -7,3 +7,5 @@ __pycache__/
 config/settings.json
 .DS_Store
 Thumbs.db
+
+config/projects.json
