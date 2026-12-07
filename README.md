@@ -1,4 +1,4 @@
-ï»¿# Project Bridge
+# Project Bridge
 
 A reusable platform for inspecting and synchronizing local software projects.
 
@@ -19,9 +19,9 @@ A reusable platform for inspecting and synchronizing local software projects.
 
 ## Current Progress
 
-Milestone 1: Project Foundation â€” Complete
+Milestone 1: Project Foundation — Complete
 
-Milestone 2: Project Scanner â€” In Progress
+Milestone 2: Project Scanner — In Progress
 
 ## Development Status
 
@@ -182,12 +182,10 @@ The binary detector is heuristic-based. It does not guarantee perfect identifica
 | 2.3.6 | Identify unknown formats | Implemented and tested |
 | 2.3.7 | Test file identification | Implemented and tested |
 
-**Current verification:**
+**Final verification:**
 - File identifier tests: 23/23 passed.
-- Integration test with Directory Scanner: passed.
-- Common text encodings and binary samples: tested.
-- Final code cleanup and verification: pending.
-
+- Directory Scanner integration test: passed.
+- Final code cleanup and verification: complete.
 **Security consideration:** Classification does not determine whether a file is safe to publish. Before synchronization, Project Bridge must apply a separate publishing policy to protect local settings, project registries, credentials, private keys, databases, and other sensitive files.
 
 ---
@@ -203,4 +201,60 @@ The binary detector is heuristic-based. It does not guarantee perfect identifica
 | Directory Scanner | `6c60249` |
 
 **Note:** The local project registry was removed from current Git tracking, but an earlier version remains in Git history. Removing it from history would require rewriting repository history.
+
+
+
+---
+
+## Component 2.4: File Reader
+
+### Purpose
+
+The File Reader reads permitted source and text files from a loaded project without modifying the original files.
+
+### Implemented Capabilities
+
+- Supports programming-language source files, markup, stylesheets, configuration, documentation, structured text data, and scripts.
+- Recognizes special text filenames such as `Dockerfile`, `Makefile`, `.gitignore`, and `README`.
+- Rejects unsupported formats, including images, archives, and executables.
+- Enforces a maximum file size of 1 MiB.
+- Supports UTF-8, UTF-8 BOM, UTF-16, UTF-32, and Windows-1252 decoding.
+- Reports missing files, permission errors, unsupported encodings, and other file-access errors without crashing.
+- Blocks common secret filenames and sensitive directories.
+- Reads files without changing their contents or modification timestamps.
+
+### Security Limitations
+
+Secret protection currently uses filename patterns and directory exclusions. It does not guarantee detection of credentials embedded inside otherwise permitted files.
+
+A separate publishing-security policy must be applied before files are exposed publicly. Project Bridge's local settings and project registry must also remain private.
+
+### Component 2.4 Task Tracker
+
+| ID | Task | Status |
+|---|---|---|
+| 2.4.1 | Define readable file types | Complete |
+| 2.4.2 | Define file-size limits | Complete |
+| 2.4.3 | Implement text-file reader | Complete |
+| 2.4.4 | Handle character encoding | Complete |
+| 2.4.5 | Handle unreadable files | Complete |
+| 2.4.6 | Implement secret exclusions | Complete |
+| 2.4.7 | Implement read-only protection | Complete |
+| 2.4.8 | Test file reading | Complete |
+
+### Verification
+
+- Supported file-type checks: 16/16 passed.
+- Encoding tests: 4/4 passed.
+- Unreadable-file tests: 3/3 passed.
+- Secret-exclusion tests: 12/12 passed.
+- Read-only tests: 4/4 passed.
+- Final integrated file-reading tests: 7/7 passed.
+- Exact content comparison against original stored bytes: passed.
+- 1 MiB boundary accepted; files above the limit rejected.
+- Original files remained unchanged.
+
+**Result:** Component 2.4 implementation and functional tests complete.
+
+---
 
