@@ -104,3 +104,26 @@ def register_project(project_path):
 
     except (OSError, ValueError, json.JSONDecodeError) as error:
         return False, None, f"Could not save project: {error}"
+
+
+def unload_project(project_id):
+    """Unload a project without deleting its registry record or files."""
+
+    try:
+        registry = load_project_registry()
+
+        for project in registry["projects"]:
+            if project["project_id"] == project_id:
+
+                if project["status"] == "unloaded":
+                    return False, "Project is already unloaded."
+
+                project["status"] = "unloaded"
+                save_project_registry(registry)
+
+                return True, "Project unloaded successfully."
+
+        return False, "Project ID not found."
+
+    except (OSError, ValueError, json.JSONDecodeError) as error:
+        return False, f"Could not unload project: {error}"

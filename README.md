@@ -51,3 +51,22 @@ An empty registry is represented by:
 Security: Project root paths are local configuration and must not be exposed publicly.
 
 General application settings remain in `config/settings.json`.
+
+### Component 2.1: Project Loader
+
+| ID | Task | Status |
+|---|---|---|
+| 2.1.1 | Define project configuration | Complete |
+| 2.1.2 | Create project validation function | Complete |
+| 2.1.3 | Implement directory selection | Complete |
+| 2.1.4 | Create project registration function | Complete |
+| 2.1.5 | Generate unique project ID | Complete |
+| 2.1.6 | Store loaded project information | Complete |
+| 2.1.7 | Implement project unloading | Complete |
+| 2.1.8 | Test project loading | Complete |
+| 2.1.9 | Test project unloading | Complete |
+
+**Verification:** All nine tasks passed their functional checks.
+
+**Important:** Unloading changes the registry status without deleting the original project files. Unloaded projects currently cannot be reloaded through registration.
+
