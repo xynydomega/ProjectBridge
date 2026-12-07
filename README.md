@@ -1,8 +1,9 @@
-# Project Bridge
+﻿# Project Bridge
 
 A reusable platform for inspecting and synchronizing local software projects.
 
 ## Core Components
+
 1. Project Manager
 2. Project Scanner
 3. Dependency Engine
@@ -10,26 +11,31 @@ A reusable platform for inspecting and synchronizing local software projects.
 5. Web Interface
 
 ## Technology
+
 - Python
 - FastAPI
 - Uvicorn
 - Watchdog
 
 ## Current Progress
-Milestone 1: Project Foundation
+
+Milestone 1: Project Foundation — Complete
+
+Milestone 2: Project Scanner — In Progress
 
 ## Development Status
-Foundation created. Application startup implementation in progress.
 
-## Milestone 2: Project Scanner
+The project foundation is established. The Project Loader and Directory Scanner are complete. The File Identifier has been implemented and tested; final cleanup remains.
 
-### Component 2.1: Project Loader
+---
 
-#### Project Configuration
+# Milestone 2: Project Scanner
 
-The project registry is stored in `config/projects.json`.
+## Component 2.1: Project Loader
 
-Each registered project must contain:
+The project registry is stored locally in `config/projects.json`.
+
+Each registered project contains:
 
 | Field | Type | Purpose |
 |---|---|---|
@@ -37,22 +43,22 @@ Each registered project must contain:
 | project_name | String | Project display name |
 | project_root | String | Absolute local project directory |
 | status | String | loaded or unloaded |
-| loaded_at | String (ISO 8601) | Most recent loading time |
+| loaded_at | String (ISO 8601) | Loading timestamp |
 | last_scanned | String or null | Most recent scan time |
 
-The registry uses a `projects` array to store project records.
+The registry uses a `projects` array.
 
-An empty registry is represented by:
+An empty registry:
 
     {
         "projects": []
     }
 
-Security: Project root paths are local configuration and must not be exposed publicly.
+Security: Project root paths are local configuration and must never be exposed publicly.
 
 General application settings remain in `config/settings.json`.
 
-### Component 2.1: Project Loader
+### Component 2.1 Task Tracker
 
 | ID | Task | Status |
 |---|---|---|
@@ -66,19 +72,135 @@ General application settings remain in `config/settings.json`.
 | 2.1.8 | Test project loading | Complete |
 | 2.1.9 | Test project unloading | Complete |
 
-**Verification:** All nine tasks passed their functional checks.
+**Verification:** All nine tasks passed functional checks.
 
-**Important:** Unloading changes the registry status without deleting the original project files. Unloaded projects currently cannot be reloaded through registration.
+**Limitation:** Unloading changes the registry status without deleting original project files. Reloading an already registered, unloaded project through registration is not yet supported.
 
+---
 
+## Component 2.2: Directory Scanner
 
-**Component 2.2 Verification:**
-- All eight tasks completed and tested.
-- Directory traversal successfully discovered project folders.
-- File discovery supports all file types except explicitly excluded generated files.
-- Excluded directories and file extensions were verified.
-- File metadata includes relative path, size in bytes, and UTC modification time.
-- Inaccessible files are recorded as errors without stopping the scan.
-- Symbolic links are excluded from traversal and file discovery.
-- Final test: 3 directories, 14 files, and 14 metadata records.
-- No project file contents were read or modified by the scanner.
+### Scanning Rules
+
+- Scans the selected project's root directory recursively.
+- Discovers folders and files.
+- Records relative paths rather than absolute paths.
+- Captures file size and UTC modification time.
+- Does not read or modify file contents.
+- Excludes configured generated and environment directories.
+- Excludes `.pyc`, `.pyo`, and `.log` files.
+- Skips symbolic links.
+- Continues scanning when individual files cannot be accessed.
+
+### Excluded Directories
+
+- `.venv`
+- `venv`
+- `env`
+- `__pycache__`
+- `.git`
+- `node_modules`
+- `.idea`
+- `.vscode`
+- `dist`
+- `build`
+- `.pytest_cache`
+- `.mypy_cache`
+
+### Component 2.2 Task Tracker
+
+| ID | Task | Status |
+|---|---|---|
+| 2.2.1 | Define scanning rules | Complete |
+| 2.2.2 | Define exclusion rules | Complete |
+| 2.2.3 | Implement directory traversal | Complete |
+| 2.2.4 | Discover files | Complete |
+| 2.2.5 | Capture file metadata | Complete |
+| 2.2.6 | Handle inaccessible files | Complete |
+| 2.2.7 | Handle symbolic links | Complete |
+| 2.2.8 | Test directory scanning | Complete |
+
+**Verification:**
+- 3 directories discovered.
+- 14 files discovered.
+- 14 metadata records generated.
+- Exclusion checks passed.
+- Relative path checks passed.
+- Metadata checks passed.
+- Inaccessible-file handling tested.
+- Symbolic-link filtering logic tested.
+
+**Result:** All eight tasks passed their functional checks.
+
+---
+
+## Component 2.3: File Identifier
+
+### Purpose
+
+The File Identifier classifies discovered project files so Project Bridge can recognize their formats and determine how they should be handled.
+
+### Supported Categories
+
+| Category | Description |
+|---|---|
+| source_code | Programming language source files |
+| markup | HTML, XML, and related markup |
+| stylesheet | CSS and stylesheet formats |
+| configuration | Application and project configuration |
+| documentation | Human-readable documentation |
+| data | Structured data and database files |
+| script | Shell and command automation |
+| media | Image, audio, and video files |
+| archive | Compressed and packaged files |
+| executable | Executable programs and libraries |
+| binary | Binary files |
+| unknown | Unsupported or unrecognized formats |
+
+### Implemented Capabilities
+
+- Detect lowercase file extensions.
+- Identify programming languages from extensions.
+- Recognize configuration formats including JSON, TOML, YAML, and INI.
+- Classify files using an extension-to-category registry.
+- Detect likely binary files by inspecting a small sample.
+- Handle empty files and common text encodings.
+- Return an unknown classification for unsupported extensions.
+- Report file access errors during binary detection.
+
+The binary detector is heuristic-based. It does not guarantee perfect identification of every possible file format.
+
+### Component 2.3 Task Tracker
+
+| ID | Task | Status |
+|---|---|---|
+| 2.3.1 | Define file classification system | Implemented and tested |
+| 2.3.2 | Detect file extensions | Implemented and tested |
+| 2.3.3 | Identify programming languages | Implemented and tested |
+| 2.3.4 | Identify configuration files | Implemented and tested |
+| 2.3.5 | Identify binary files | Implemented and tested |
+| 2.3.6 | Identify unknown formats | Implemented and tested |
+| 2.3.7 | Test file identification | Implemented and tested |
+
+**Current verification:**
+- File identifier tests: 23/23 passed.
+- Integration test with Directory Scanner: passed.
+- Common text encodings and binary samples: tested.
+- Final code cleanup and verification: pending.
+
+**Security consideration:** Classification does not determine whether a file is safe to publish. Before synchronization, Project Bridge must apply a separate publishing policy to protect local settings, project registries, credentials, private keys, databases, and other sensitive files.
+
+---
+
+## Git Checkpoints
+
+| Milestone | Commit |
+|---|---|
+| Project foundation | `309b89f` |
+| Project configuration and validation | `53a0cfa` |
+| Local project registry protection | `b5ee085` |
+| Project Loader | `fbed031` |
+| Directory Scanner | `6c60249` |
+
+**Note:** The local project registry was removed from current Git tracking, but an earlier version remains in Git history. Removing it from history would require rewriting repository history.
+
