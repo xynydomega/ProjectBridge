@@ -1,4 +1,4 @@
-# Project Bridge
+﻿# Project Bridge
 
 A reusable platform for inspecting and synchronizing local software projects.
 
@@ -19,13 +19,13 @@ A reusable platform for inspecting and synchronizing local software projects.
 
 ## Current Progress
 
-Milestone 1: Project Foundation � Complete
+Milestone 1: Project Foundation — Complete
 
-Milestone 2: Project Scanner � In Progress
+Milestone 2: Project Scanner — In Progress (Components 2.1–2.5 complete)
 
 ## Development Status
 
-The project foundation is established. The Project Loader and Directory Scanner are complete. The File Identifier has been implemented and tested; final cleanup remains.
+The project foundation, Project Loader, Directory Scanner, File Identifier, File Reader, and Project Index are implemented and functionally tested.
 
 ---
 
@@ -258,3 +258,79 @@ A separate publishing-security policy must be applied before files are exposed p
 
 ---
 
+---
+
+## Component 2.5: Project Index
+
+### Purpose
+
+The Project Index builds a structured, persistent record of a registered project. It combines project metadata, directory structure, file classifications, and file metadata into a JSON index.
+
+### Index Structure
+
+Each project index contains:
+
+| Field | Purpose |
+|---|---|
+| schema_version | Identifies the index format version |
+| indexed_at | UTC timestamp of index creation |
+| project | Project ID, name, and local root path |
+| directories | Discovered relative directory paths |
+| files | File records and their classifications |
+
+Each file record contains its relative path, category, programming language, configuration format, size, modification timestamp, and any scanning error.
+
+The index format is documented in `docs/PROJECT_INDEX_FORMAT.md`.
+
+### Implemented Capabilities
+
+- Retrieve metadata for a registered project.
+- Discover and record the project's directory structure.
+- Generate classified records for discovered files.
+- Store file sizes and UTC modification timestamps.
+- Build a complete project index.
+- Save the index as persistent JSON.
+- Load a previously saved index.
+- Verify that a retrieved index belongs to the requested project.
+- Exclude the current generated index file from its own file records.
+
+### Component 2.5 Task Tracker
+
+| ID | Task | Status |
+|---|---|---|
+| 2.5.1 | Define project index structure | Complete |
+| 2.5.2 | Store project metadata | Complete |
+| 2.5.3 | Store directory structure | Complete |
+| 2.5.4 | Store file records | Complete |
+| 2.5.5 | Store file metadata | Complete |
+| 2.5.6 | Store index persistently | Complete |
+| 2.5.7 | Implement index retrieval | Complete |
+| 2.5.8 | Test index accuracy | Complete |
+
+### Verification
+
+- Project metadata retrieval: passed.
+- Directory discovery and indexing: passed.
+- File classification and metadata recording: passed.
+- JSON persistence and retrieval: passed.
+- Project ID validation: passed.
+- Directory comparison: passed.
+- File path comparison: passed.
+- File metadata comparison: passed.
+- File classification comparison: passed.
+
+Final accuracy test:
+
+`python test_project_index_accuracy.py`
+
+Result: `ALL ACCURACY CHECKS PASSED: True`
+
+### Security Considerations
+
+The generated index contains the project's absolute local root path. Index files are local application data and must not be committed to Git or exposed through a public mirror.
+
+The index records metadata, not source-file contents. A separate publishing policy is still required before any project information is exposed publicly.
+
+**Result:** Component 2.5 implementation and functional accuracy tests complete.
+
+---
