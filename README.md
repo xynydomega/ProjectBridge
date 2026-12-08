@@ -452,6 +452,94 @@ Combine permitted project directories and files into one nested structure so the
 
 ---
 
+### Component 3.2.4: Project Overview
+
+**Purpose**
+
+Provide one concise API response describing the active project and its current structure.
+
+**Implemented capabilities**
+
+- Return the active project's ID, name, status, and lifecycle timestamps.
+- Report whether the active project directory exists.
+- Count permitted directories and files.
+- Count readable and non-readable files.
+- Return a compact list of top-level project items.
+- Reuse the existing project hierarchy builder and security exclusions.
+- Exclude secret files and secret directories from structural counts.
+- Avoid exposing the absolute local project path.
+- Keep file contents in the individual file retrieval endpoint.
+
+**API endpoint**
+
+- `GET /api/v1/project/overview`
+
+**Response sections**
+
+- `project` ? project identity and status.
+- `structure` ? directory and file counts.
+- `top_level_items` ? immediate files and directories under the project root.
+
+**Verification**
+
+- Project identity and status: tested.
+- Directory and file counts: tested.
+- Readable and non-readable file counts: tested.
+- Top-level item listing: tested.
+- Secret file and directory exclusion: tested.
+- Absolute project path exclusion: tested.
+- Empty project response: tested.
+- Retrieval without an active project: tested.
+- Python compilation and full API test suite: passed.
+
+**Result:** Component 3.2.4 implementation and automated tests complete.
+
+---
+
+### Component 3.2.5: File Classification
+
+**Purpose:** Identify and classify every permitted file in the active project.
+
+**API endpoint:** `GET /api/v1/project/classification`
+
+**Implementation:**
+- Uses the existing file identification system in `bridge/file_identifier.py`.
+- Identifies each file's category, programming language, and configuration format.
+- Detects whether each file is binary.
+- Counts files by category and programming language.
+- Excludes credential and private-material files using the existing secret-file checks.
+- Sorts returned file records by relative path.
+- Uses the active project and existing project-root validation.
+
+**Response data:**
+- `project_id` ? active project identifier.
+- `count` ? number of classified files.
+- `category_counts` ? number of files in each supported category.
+- `language_counts` ? number of files identified for each programming language.
+- `files` ? individual file classification records containing:
+  - `path`
+  - `category`
+  - `language`
+  - `configuration_format`
+  - `binary`
+
+**Verification:**
+- Classification of source code, configuration, documentation, media, and unknown files.
+- Programming language and configuration format identification.
+- Binary file detection.
+- Secret files and secret directories excluded.
+- Empty project handled correctly.
+- Missing active project returns HTTP 404.
+
+**Test coverage:**
+- `test_project_classification_retrieval`
+- `test_project_classification_empty_project`
+- `test_project_classification_without_active_project`
+
+**Validation:** Python compilation passed. Full test suite passed: 31 tests.
+
+**Status:** Complete.
+
 ### Component 3.2 Task Tracker
 
 | ID | Task | Status |
@@ -459,8 +547,8 @@ Combine permitted project directories and files into one nested structure so the
 | 3.2.1 | Directory retrieval | Complete |
 | 3.2.2 | File retrieval | Complete |
 | 3.2.3 | Project hierarchy | Complete |
-| 3.2.4 | Project overview | Pending |
-| 3.2.5 | File classification | Pending |
+| 3.2.4 | Project overview | Complete |
+| 3.2.5 | File classification | Complete |
 | 3.2.6 | Structure updates | Pending |
 | 3.2.7 | Testing | Pending |
 

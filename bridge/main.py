@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -5,12 +6,31 @@ from starlette.responses import JSONResponse
 
 from bridge.api.routes import router as api_router
 from bridge.api.responses import error_response
+from bridge.project_loader import get_active_project
+from bridge.watcher import start_project_watcher
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    project = get_active_project()
+    watcher = None
+    if project:
+        watcher = start_project_watcher(
+            project["project_id"], project["project_root"]
+        )
+    app.state.project_watcher = watcher
+    try:
+        yield
+    finally:
+        if watcher is not None:
+            watcher.stop()
 
 
 app = FastAPI(
     title="Project Bridge",
     description="Live project inspection platform",
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=lifespan
 )
 
 

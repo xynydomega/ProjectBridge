@@ -9,6 +9,7 @@ from bridge.scanner import traverse_directories
 from bridge.scanner import discover_files, capture_file_metadata
 from bridge.file_reader import is_secret_file, is_supported_text_file, read_text_file
 from bridge.project_hierarchy import build_project_hierarchy
+from bridge.file_identifier import ( FILE_CATEGORIES, identify_file_category, identify_programming_language, identify_configuration_format, is_binary_file)
 
 router = APIRouter(
     prefix="/api/v1",
@@ -275,4 +276,176 @@ def retrieve_project_file(path: str = Query(..., min_length=1)):
             "content": result["content"],
         },
         "Project file retrieved."
+    )
+
+
+@router.get("/project/overview")
+def retrieve_project_overview():
+    """Return a concise, safe overview of the active project."""
+
+    project = get_active_project()
+
+    if project is None:
+        raise HTTPException(
+            status_code=404,
+            detail="No active project."
+        )
+
+    allowed, root, message = resolve_active_project_path(".")
+
+    if not allowed:
+        status_code = (
+            403
+            if "not permitted" in message or "outside" in message
+            else 404
+        )
+        raise HTTPException(status_code=status_code, detail=message)
+
+    if not root.is_dir():
+        raise HTTPException(
+            status_code=404,
+            detail="Active project directory is unavailable."
+        )
+
+    hierarchy = build_project_hierarchy(
+        root,
+        project.get("project_name") or root.name
+    )
+
+    directory_count = 0
+    file_count = 0
+    readable_file_count = 0
+    unreadable_file_count = 0
+
+    def inspect_node(node):
+        nonlocal directory_count
+        nonlocal file_count
+        nonlocal readable_file_count
+        nonlocal unreadable_file_count
+
+        for child in node.get("children", []):
+            if child["type"] == "directory":
+                directory_count += 1
+                inspect_node(child)
+            elif child["type"] == "file":
+                file_count += 1
+                if child.get("readable", False):
+                    readable_file_count += 1
+                else:
+                    unreadable_file_count += 1
+
+    inspect_node(hierarchy)
+
+    top_level_items = [
+        {
+            "name": child["name"],
+            "type": child["type"],
+            "path": child["path"],
+            **(
+                {"readable": child["readable"]}
+                if child["type"] == "file"
+                else {}
+            ),
+        }
+        for child in hierarchy["children"]
+    ]
+
+    return success_response(
+        {
+            "project": {
+                "project_id": project["project_id"],
+                "project_name": project.get("project_name") or root.name,
+                "status": project.get("status"),
+                "loaded_at": project.get("loaded_at"),
+                "last_scanned": project.get("last_scanned"),
+                "exists": root.is_dir(),
+            },
+            "structure": {
+                "directory_count": directory_count,
+                "file_count": file_count,
+                "readable_file_count": readable_file_count,
+                "unreadable_file_count": unreadable_file_count,
+                "top_level_item_count": len(top_level_items),
+                "top_level_items": top_level_items,
+            },
+        },
+        "Project overview retrieved."
+    )
+
+
+@router.get("/project/classification")
+def retrieve_project_classification():
+    """Classify every permitted file in the active project."""
+
+    project = get_active_project()
+
+    if project is None:
+        raise HTTPException(
+            status_code=404,
+            detail="No active project."
+        )
+
+    allowed, root, message = resolve_active_project_path(".")
+
+    if not allowed:
+        status_code = (
+            403
+            if "not permitted" in message or "outside" in message
+            else 404
+        )
+        raise HTTPException(status_code=status_code, detail=message)
+
+    if not root.is_dir():
+        raise HTTPException(
+            status_code=404,
+            detail="Active project directory is unavailable."
+        )
+
+    files = []
+    category_counts = {
+        category: 0 for category in FILE_CATEGORIES
+    }
+    language_counts = {}
+
+    for relative_path in discover_files(root):
+        file_path = root / relative_path
+
+        # Keep the same credential and private-material exclusions
+        # used by the existing project file endpoints.
+        if is_secret_file(file_path):
+            continue
+
+        category = identify_file_category(relative_path)
+        language = identify_programming_language(relative_path)
+        configuration_format = identify_configuration_format(
+            relative_path
+        )
+        binary = is_binary_file(file_path)
+
+        category_counts[category] += 1
+
+        if language:
+            language_counts[language] = (
+                language_counts.get(language, 0) + 1
+            )
+
+        files.append({
+            "path": relative_path,
+            "category": category,
+            "language": language,
+            "configuration_format": configuration_format,
+            "binary": binary,
+        })
+
+    files.sort(key=lambda item: item["path"].casefold())
+
+    return success_response(
+        {
+            "project_id": project["project_id"],
+            "count": len(files),
+            "category_counts": category_counts,
+            "language_counts": language_counts,
+            "files": files,
+        },
+        "Project files classified."
     )

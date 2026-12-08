@@ -214,3 +214,17 @@ def resolve_active_project_path(relative_path="."):
 
     except (OSError, ValueError) as error:
         return False, None, f"Path validation failed: {error}"
+
+
+def update_project_last_scanned(project_id):
+    """Record when the active project's index was last refreshed."""
+    registry = load_project_registry()
+    timestamp = datetime.now(timezone.utc).isoformat()
+
+    for project in registry["projects"]:
+        if project.get("project_id") == project_id:
+            project["last_scanned"] = timestamp
+            save_project_registry(registry)
+            return timestamp
+
+    raise ValueError("Project not found in the project registry.")

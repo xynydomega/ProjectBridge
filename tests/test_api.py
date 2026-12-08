@@ -444,5 +444,187 @@ class ProjectBridgeAPITests(unittest.TestCase):
 
 
 
+
+    def test_project_overview_retrieval(self):
+        (self.project_root / "src").mkdir()
+        (self.project_root / "docs" / "empty").mkdir(parents=True)
+
+        (self.project_root / "src" / "main.py").write_text(
+            "print('hello')", encoding="utf-8"
+        )
+        (self.project_root / "logo.png").write_bytes(b"image-data")
+
+        (self.project_root / ".env").write_text(
+            "SECRET=value", encoding="utf-8"
+        )
+        (self.project_root / "secrets").mkdir()
+        (self.project_root / "secrets" / "token.txt").write_text(
+            "hidden", encoding="utf-8"
+        )
+
+        response = self.client.get("/api/v1/project/overview")
+
+        self.assertEqual(response.status_code, 200)
+
+        body = response.json()
+        data = body["data"]
+        project = data["project"]
+        structure = data["structure"]
+
+        self.assertTrue(body["success"])
+        self.assertEqual(project["project_id"], "test-project-001")
+        self.assertEqual(project["project_name"], "TestProject")
+        self.assertEqual(project["status"], "loaded")
+        self.assertTrue(project["exists"])
+
+        self.assertEqual(structure["directory_count"], 3)
+        self.assertEqual(structure["file_count"], 3)
+        self.assertEqual(structure["readable_file_count"], 2)
+        self.assertEqual(structure["unreadable_file_count"], 1)
+
+        self.assertEqual(
+            structure["top_level_item_count"],
+            len(structure["top_level_items"])
+        )
+
+        top_level_names = [
+            item["name"] for item in structure["top_level_items"]
+        ]
+
+        self.assertEqual(top_level_names, ["docs", "src", "logo.png", "README.md"])
+        self.assertNotIn(".env", top_level_names)
+        self.assertNotIn("secrets", top_level_names)
+
+        self.assertNotIn("project_root", project)
+        self.assertNotIn(str(self.project_root), str(data))
+
+    def test_project_overview_empty_project(self):
+        (self.project_root / "README.md").unlink()
+
+        response = self.client.get("/api/v1/project/overview")
+
+        self.assertEqual(response.status_code, 200)
+
+        structure = response.json()["data"]["structure"]
+
+        self.assertEqual(structure["directory_count"], 0)
+        self.assertEqual(structure["file_count"], 0)
+        self.assertEqual(structure["readable_file_count"], 0)
+        self.assertEqual(structure["unreadable_file_count"], 0)
+        self.assertEqual(structure["top_level_items"], [])
+
+    def test_project_overview_without_active_project(self):
+        with patch(
+            "bridge.api.routes.get_active_project", return_value=None
+        ), patch(
+            "bridge.project_loader.get_active_project", return_value=None
+        ):
+            response = self.client.get("/api/v1/project/overview")
+
+        self.assertEqual(response.status_code, 404)
+
+
+
+
+    def test_project_classification_retrieval(self):
+        (self.project_root / "README.md").unlink(missing_ok=True)
+        (self.project_root / "src").mkdir()
+        (self.project_root / "config").mkdir()
+
+        (self.project_root / "src" / "main.py").write_text(
+            "print('hello')", encoding="utf-8"
+        )
+        (self.project_root / "config" / "settings.json").write_text(
+            '{"enabled": true}', encoding="utf-8"
+        )
+        (self.project_root / "notes.md").write_text(
+            "# Notes", encoding="utf-8"
+        )
+        (self.project_root / "logo.png").write_bytes(
+            b"\x89PNG\r\n\x1a\n\x00"
+        )
+        (self.project_root / "mystery.xyz").write_bytes(
+            b"unknown format"
+        )
+
+        (self.project_root / ".env").write_text(
+            "SECRET=value", encoding="utf-8"
+        )
+        (self.project_root / "secrets").mkdir()
+        (self.project_root / "secrets" / "token.txt").write_text(
+            "hidden", encoding="utf-8"
+        )
+
+        response = self.client.get(
+            "/api/v1/project/classification"
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        body = response.json()
+        data = body["data"]
+
+        self.assertTrue(body["success"])
+        self.assertEqual(data["project_id"], "test-project-001")
+        self.assertEqual(data["count"], 5)
+        self.assertEqual(data["category_counts"]["source_code"], 1)
+        self.assertEqual(data["category_counts"]["configuration"], 1)
+        self.assertEqual(data["category_counts"]["documentation"], 1)
+        self.assertEqual(data["category_counts"]["media"], 1)
+        self.assertEqual(data["category_counts"]["unknown"], 1)
+
+        records = {
+            item["path"]: item for item in data["files"]
+        }
+
+        self.assertEqual(records["src/main.py"]["language"], "Python")
+        self.assertEqual(
+            records["config/settings.json"]["configuration_format"],
+            "JSON"
+        )
+        self.assertTrue(records["logo.png"]["binary"])
+
+        self.assertNotIn(".env", records)
+        self.assertNotIn("secrets/token.txt", records)
+
+        self.assertEqual(
+            sum(data["category_counts"].values()),
+            data["count"]
+        )
+
+    def test_project_classification_empty_project(self):
+        (self.project_root / "README.md").unlink()
+
+        response = self.client.get(
+            "/api/v1/project/classification"
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        data = response.json()["data"]
+
+        self.assertEqual(data["count"], 0)
+        self.assertEqual(data["files"], [])
+        self.assertEqual(data["language_counts"], {})
+        self.assertTrue(
+            all(count == 0 for count in data["category_counts"].values())
+        )
+
+    def test_project_classification_without_active_project(self):
+        with patch(
+            "bridge.api.routes.get_active_project",
+            return_value=None
+        ), patch(
+            "bridge.project_loader.get_active_project",
+            return_value=None
+        ):
+            response = self.client.get(
+                "/api/v1/project/classification"
+            )
+
+        self.assertEqual(response.status_code, 404)
+
+
+
 if __name__ == "__main__":
     unittest.main()
