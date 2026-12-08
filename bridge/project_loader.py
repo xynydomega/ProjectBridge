@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 from datetime import datetime, timezone
 import json
 import uuid
@@ -72,7 +72,7 @@ def save_project_registry(registry):
 
 
 def register_project(project_path):
-    """Register a valid project and persist its information."""
+    """Register or load a project and make it the only active project."""
 
     is_valid, selected_path, message = select_project_directory(project_path)
 
@@ -82,30 +82,40 @@ def register_project(project_path):
     try:
         registry = load_project_registry()
 
-        for existing in registry["projects"]:
-            if existing["project_root"].casefold() == selected_path.casefold():
-                return False, None, "Project is already registered."
+        selected_project = None
 
-        path = Path(selected_path)
+        for project in registry["projects"]:
+            if project["project_root"].casefold() == selected_path.casefold():
+                selected_project = project
+                break
 
-        project = {
-            "project_id": generate_project_id(),
-            "project_name": path.name,
-            "project_root": str(path),
-            "status": "loaded",
-            "loaded_at": datetime.now(timezone.utc).isoformat(),
-            "last_scanned": None
-        }
+        if selected_project is None:
+            path = Path(selected_path)
 
-        registry["projects"].append(project)
+            selected_project = {
+                "project_id": generate_project_id(),
+                "project_name": path.name,
+                "project_root": str(path),
+                "status": "unloaded",
+                "loaded_at": datetime.now(timezone.utc).isoformat(),
+                "last_scanned": None
+            }
+
+            registry["projects"].append(selected_project)
+
+        for project in registry["projects"]:
+            project["status"] = (
+                "loaded"
+                if project["project_id"] == selected_project["project_id"]
+                else "unloaded"
+            )
+
         save_project_registry(registry)
 
-        return True, project, "Project registered and saved successfully."
+        return True, selected_project, "Project loaded successfully."
 
     except (OSError, ValueError, json.JSONDecodeError) as error:
-        return False, None, f"Could not save project: {error}"
-
-
+        return False, None, f"Could not load project: {error}"
 def unload_project(project_id):
     """Unload a project without deleting its registry record or files."""
 
@@ -127,3 +137,80 @@ def unload_project(project_id):
 
     except (OSError, ValueError, json.JSONDecodeError) as error:
         return False, f"Could not unload project: {error}"
+def get_active_project():
+    """Retrieve the currently loaded project."""
+
+    registry = load_project_registry()
+
+    loaded_projects = [
+        project
+        for project in registry["projects"]
+        if project.get("status") == "loaded"
+    ]
+
+    if not loaded_projects:
+        return None
+
+    if len(loaded_projects) > 1:
+        raise ValueError(
+            "More than one project is marked as loaded."
+        )
+
+    project = loaded_projects[0]
+
+    project_path = Path(
+        project["project_root"]
+    ).expanduser().resolve()
+
+    if not project_path.is_dir():
+        return None
+
+    return {
+        "project_id": project["project_id"],
+        "project_name": project["project_name"],
+        "project_root": str(project_path),
+        "status": project["status"],
+        "loaded_at": project.get("loaded_at"),
+        "last_scanned": project.get("last_scanned"),
+        "exists": project_path.is_dir()
+    }
+
+
+
+
+def resolve_active_project_path(relative_path="."):
+    """Resolve a path while restricting access to the active project."""
+
+    project = get_active_project()
+
+    if project is None:
+        return False, None, "No active project."
+
+    root = Path(project["project_root"]).resolve()
+
+    if not root.is_dir():
+        return False, None, "Active project directory is unavailable."
+
+    try:
+        requested = Path(relative_path)
+
+        if requested.is_absolute():
+            return False, None, "Absolute paths are not permitted."
+
+        if ".." in requested.parts:
+            return False, None, "Parent-directory traversal is not permitted."
+
+        target = (root / requested).resolve(strict=True)
+
+        try:
+            target.relative_to(root)
+        except ValueError:
+            return False, None, "Requested path is outside the active project."
+
+        return True, target, "Project access granted."
+
+    except FileNotFoundError:
+        return False, None, "Requested path does not exist."
+
+    except (OSError, ValueError) as error:
+        return False, None, f"Path validation failed: {error}"

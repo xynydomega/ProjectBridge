@@ -1,0 +1,33 @@
+﻿from fastapi import APIRouter
+
+from bridge.project_loader import get_active_project
+
+router = APIRouter(
+    prefix="/api/v1",
+    tags=["Project Access API"]
+)
+
+
+@router.get("/")
+def api_status():
+    return {
+        "service": "Project Bridge",
+        "api_version": "v1",
+        "status": "online"
+    }
+
+
+@router.get("/project/active")
+def identify_active_project():
+    project = get_active_project()
+
+    if project is None:
+        return {
+            "active": False,
+            "project": None
+        }
+
+    return {
+        "active": True,
+        "project": project
+    }

@@ -1,4 +1,4 @@
-﻿# Project Bridge
+# Project Bridge
 
 A reusable platform for inspecting and synchronizing local software projects.
 
@@ -334,3 +334,149 @@ The index records metadata, not source-file contents. A separate publishing poli
 **Result:** Component 2.5 implementation and functional accuracy tests complete.
 
 ---
+
+
+# Milestone 3: Live Project Access Engine
+
+## Component 3.2: Project Structure Access
+
+### Component 3.2.1: Directory Retrieval
+
+**Purpose**
+
+Allow the API to retrieve the directory structure of the active project
+without exposing paths outside the permitted project root.
+
+**Implemented capabilities**
+
+- Retrieve directories from the active project.
+- Discover nested directories.
+- Return project-relative directory paths.
+- Reuse the existing directory scanner.
+- Exclude configured generated and dependency directories.
+- Skip symbolic links during directory discovery.
+- Validate access to the active project root.
+- Return the project ID and directory count.
+- Return an empty directory list when no subdirectories exist.
+
+**API endpoint**
+
+`GET /api/v1/project/directories`
+
+**Response data**
+
+- `project_id`
+- `count`
+- `directories`
+
+
+### Component 3.2.2: File Retrieval
+
+**Purpose**
+
+Allow the API to list permitted project files and retrieve the contents of supported text files.
+
+**Implemented capabilities**
+
+- List discovered project files.
+- Return relative paths, file sizes, and modification timestamps.
+- Identify files supported by the File Reader.
+- Retrieve the contents of an individual supported text file.
+- Reject secret files, unsupported formats, directories, missing files, and paths outside the active project.
+- Reuse the existing project path validation and File Reader.
+
+**API endpoints**
+
+- `GET /api/v1/project/files`
+- `GET /api/v1/project/file?path=...`
+
+**Verification**
+
+- File listing and file retrieval tests passed.
+- Secret-file and unsupported-file rejection passed.
+- Directory, missing-file, and traversal rejection passed.
+- Retrieval without an active project passed.
+- Full API test suite: 22 tests passed at this stage.
+
+**Result:** Component 3.2.2 implementation and automated tests complete.
+
+---
+
+### Component 3.2.3: Project Hierarchy
+
+**Purpose**
+
+Combine permitted project directories and files into one nested structure so the chatbot can understand how project elements fit together.
+
+**Implemented capabilities**
+
+- Build a root directory node for the active project.
+- Nest child directories under their parent directories.
+- Place files inside their containing directories.
+- Preserve empty directories.
+- Mark files as readable or unreadable.
+- Exclude secret directories and files.
+- Use project-relative paths rather than exposing absolute paths.
+- Sort directories before files, alphabetically within each group.
+- Reuse the existing scanner and file-reader rules.
+
+**Implementation**
+
+- `bridge/project_hierarchy.py`
+- `build_project_hierarchy(project_root, project_name)`
+
+**API endpoint**
+
+- `GET /api/v1/project/hierarchy`
+
+**Response data**
+
+- `project_id`
+- `project_name`
+- `hierarchy` ? nested directory and file nodes.
+
+**Verification**
+
+- Nested directory and file hierarchy: passed.
+- Empty directory preservation: passed.
+- Secret directory and file exclusion: passed.
+- Empty project hierarchy: passed.
+- Retrieval without an active project: passed.
+- API route registration checked independently.
+- Python compilation: passed.
+- Full API test suite: 25 tests passed.
+
+**Result:** Component 3.2.3 implementation and automated tests complete.
+
+**Security follow-up:** Before enabling remote or public access, add explicit exclusions for private application configuration and generated index files that contain local project paths.
+
+---
+
+### Component 3.2 Task Tracker
+
+| ID | Task | Status |
+|---|---|---|
+| 3.2.1 | Directory retrieval | Complete |
+| 3.2.2 | File retrieval | Complete |
+| 3.2.3 | Project hierarchy | Complete |
+| 3.2.4 | Project overview | Pending |
+| 3.2.5 | File classification | Pending |
+| 3.2.6 | Structure updates | Pending |
+| 3.2.7 | Testing | Pending |
+
+### Verification
+
+- Python compilation: passed.
+- Existing API tests: passed.
+- Nested directory retrieval: passed.
+- Excluded directory filtering: passed.
+- Empty project directory retrieval: passed.
+- Retrieval without an active project: passed.
+
+Final test command:
+
+`python -m unittest discover -s tests -v`
+
+Result: **13 tests passed.**
+
+**Result:** Component 3.2.1 implementation and automated tests complete.
