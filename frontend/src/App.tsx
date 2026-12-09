@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import './App.css'
 import FileExplorer, { type FileNode } from './FileExplorer'
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
+
 interface ApiResponse<T> {
   success: boolean
   message?: string
@@ -17,7 +19,7 @@ interface ProjectFile {
 }
 
 async function apiRequest<T>(url: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(url, options)
+  const response = await fetch(`${API_BASE_URL}${url}`, options)
   const payload = await response.json() as ApiResponse<T>
 
   if (!response.ok || payload.success === false) {

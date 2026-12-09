@@ -4,6 +4,10 @@
         "bridge/api",
         "config",
         "docs",
+        "frontend",
+        "frontend/public",
+        "frontend/src",
+        "frontend/src/assets",
         "indexes",
         "templates",
         "tests"
@@ -95,8 +99,8 @@
             "category": "source_code",
             "language": "Python",
             "configuration_format": null,
-            "size_bytes": 18478,
-            "modified_at": "2026-12-08T14:13:29.789105+00:00",
+            "size_bytes": 19978,
+            "modified_at": "2026-12-09T08:02:59.593367+00:00",
             "error": null
         },
         {
@@ -321,7 +325,7 @@
             "language": null,
             "configuration_format": "JSON",
             "size_bytes": 713,
-            "modified_at": "2026-12-08T14:34:42.835921+00:00",
+            "modified_at": "2026-12-09T08:03:30.299893+00:00",
             "error": null
         },
         {
@@ -343,12 +347,201 @@
             "error": null
         },
         {
+            "path": "frontend/.gitignore",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 253,
+            "modified_at": "2026-12-09T05:15:22.680991+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/.oxlintrc.json",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": "JSON",
+            "size_bytes": 245,
+            "modified_at": "2026-12-09T05:15:22.798116+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/README.md",
+            "category": "documentation",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 1267,
+            "modified_at": "2026-12-09T05:15:22.880614+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/index.html",
+            "category": "markup",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 456,
+            "modified_at": "2026-12-09T07:02:25.528001+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/package-lock.json",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": "JSON",
+            "size_bytes": 55189,
+            "modified_at": "2026-12-09T05:18:29.116914+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/package.json",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": "JSON",
+            "size_bytes": 526,
+            "modified_at": "2026-12-09T05:17:05.389963+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/public/favicon.svg",
+            "category": "markup",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 9522,
+            "modified_at": "2026-12-09T05:15:23.060729+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/public/icons.svg",
+            "category": "markup",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 5031,
+            "modified_at": "2026-12-09T05:15:23.102901+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/src/App.css",
+            "category": "stylesheet",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 5977,
+            "modified_at": "2026-12-09T08:02:59.595363+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/src/App.tsx",
+            "category": "source_code",
+            "language": "TypeScript",
+            "configuration_format": null,
+            "size_bytes": 8333,
+            "modified_at": "2026-12-09T08:02:59.594362+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/src/FileExplorer.css",
+            "category": "stylesheet",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 1159,
+            "modified_at": "2026-12-09T07:30:35.340691+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/src/FileExplorer.tsx",
+            "category": "source_code",
+            "language": "TypeScript",
+            "configuration_format": null,
+            "size_bytes": 2981,
+            "modified_at": "2026-12-09T07:30:35.338693+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/src/assets/hero.png",
+            "category": "media",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 13057,
+            "modified_at": "2026-12-09T05:15:22.910149+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/src/assets/react.svg",
+            "category": "markup",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 4126,
+            "modified_at": "2026-12-09T05:15:23.136755+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/src/assets/vite.svg",
+            "category": "markup",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 8709,
+            "modified_at": "2026-12-09T05:15:23.173751+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/src/index.css",
+            "category": "stylesheet",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 555,
+            "modified_at": "2026-12-09T07:02:25.525999+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/src/main.tsx",
+            "category": "source_code",
+            "language": "TypeScript",
+            "configuration_format": null,
+            "size_bytes": 230,
+            "modified_at": "2026-12-09T05:15:23.231855+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/tsconfig.app.json",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": "JSON",
+            "size_bytes": 655,
+            "modified_at": "2026-12-09T05:15:22.841543+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/tsconfig.json",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": "JSON",
+            "size_bytes": 119,
+            "modified_at": "2026-12-09T05:15:22.849543+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/tsconfig.node.json",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": "JSON",
+            "size_bytes": 558,
+            "modified_at": "2026-12-09T05:15:22.857540+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/vite.config.ts",
+            "category": "source_code",
+            "language": "TypeScript",
+            "configuration_format": null,
+            "size_bytes": 278,
+            "modified_at": "2026-12-09T07:30:35.341694+00:00",
+            "error": null
+        },
+        {
             "path": "indexes/c576a560-5225-4fd0-b327-fd0f347bdf5e.snapshot.json",
             "category": "configuration",
             "language": null,
             "configuration_format": "JSON",
-            "size_bytes": 20571,
-            "modified_at": "2026-12-08T14:34:42.839915+00:00",
+            "size_bytes": 27203,
+            "modified_at": "2026-12-09T08:03:30.303885+00:00",
             "error": null
         },
         {

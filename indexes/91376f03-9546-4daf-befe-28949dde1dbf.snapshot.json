@@ -1,0 +1,290 @@
+{
+    "directories": [
+        "app",
+        "app/backend",
+        "app/backend/api",
+        "app/backend/core",
+        "app/backend/schemas",
+        "app/backend/services",
+        "app/database",
+        "app/gui",
+        "app/intelligent_cycle_tracker",
+        "app/intelligent_cycle_tracker/automatic_cycle_tracker",
+        "app/intelligent_cycle_tracker/period_logger",
+        "app/tests",
+        "app/utils",
+        "readme.md"
+    ],
+    "files": [
+        {
+            "path": ".gitignore",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 69,
+            "modified_at": "2026-11-06T06:53:07.331486+00:00",
+            "error": null
+        },
+        {
+            "path": "PROGRESS.md",
+            "category": "documentation",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 2429,
+            "modified_at": "2026-11-09T14:33:13.765671+00:00",
+            "error": null
+        },
+        {
+            "path": "app/.env",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 220,
+            "modified_at": "2026-12-06T02:10:16.090644+00:00",
+            "error": null
+        },
+        {
+            "path": "app/.gitignore",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 28,
+            "modified_at": "2026-12-06T02:18:30.158560+00:00",
+            "error": null
+        },
+        {
+            "path": "app/README.md",
+            "category": "documentation",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 23292,
+            "modified_at": "2026-12-06T02:37:07.060304+00:00",
+            "error": null
+        },
+        {
+            "path": "app/app_Source.pdf",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 41684,
+            "modified_at": "2026-12-06T06:49:59.294370+00:00",
+            "error": null
+        },
+        {
+            "path": "app/backend/__init__.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-12-06T01:49:04.158107+00:00",
+            "error": null
+        },
+        {
+            "path": "app/backend/api/__init__.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-12-06T01:49:04.197109+00:00",
+            "error": null
+        },
+        {
+            "path": "app/backend/api/auth.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 517,
+            "modified_at": "2026-12-06T06:14:02.294291+00:00",
+            "error": null
+        },
+        {
+            "path": "app/backend/core/__init__.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-12-06T01:49:04.187107+00:00",
+            "error": null
+        },
+        {
+            "path": "app/backend/core/config.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 424,
+            "modified_at": "2026-12-06T02:16:21.562937+00:00",
+            "error": null
+        },
+        {
+            "path": "app/backend/core/supabase.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 315,
+            "modified_at": "2026-12-06T06:11:39.217203+00:00",
+            "error": null
+        },
+        {
+            "path": "app/backend/main.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 381,
+            "modified_at": "2026-12-06T06:15:00.516776+00:00",
+            "error": null
+        },
+        {
+            "path": "app/backend/schemas/__init__.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-12-06T05:58:26.596742+00:00",
+            "error": null
+        },
+        {
+            "path": "app/backend/schemas/auth.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 433,
+            "modified_at": "2026-12-06T06:13:10.258883+00:00",
+            "error": null
+        },
+        {
+            "path": "app/backend/services/__init__.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-12-06T01:49:04.207111+00:00",
+            "error": null
+        },
+        {
+            "path": "app/backend/services/auth_service.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 1372,
+            "modified_at": "2026-12-06T06:10:11.263279+00:00",
+            "error": null
+        },
+        {
+            "path": "app/gui/__init__.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-11-09T12:24:06.648055+00:00",
+            "error": null
+        },
+        {
+            "path": "app/gui/cycle_gui.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 12697,
+            "modified_at": "2026-11-09T18:46:54.832032+00:00",
+            "error": null
+        },
+        {
+            "path": "app/intelligent_cycle_tracker/__init__.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-11-09T17:03:15.985830+00:00",
+            "error": null
+        },
+        {
+            "path": "app/intelligent_cycle_tracker/automatic_cycle_tracker/__init__.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-11-09T11:34:52.055373+00:00",
+            "error": null
+        },
+        {
+            "path": "app/intelligent_cycle_tracker/automatic_cycle_tracker/cycle_calculator.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 1858,
+            "modified_at": "2026-11-09T13:46:40.976299+00:00",
+            "error": null
+        },
+        {
+            "path": "app/intelligent_cycle_tracker/period_logger/__init__.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-11-09T17:03:16.221843+00:00",
+            "error": null
+        },
+        {
+            "path": "app/intelligent_cycle_tracker/period_logger/cycle_day_calculator.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 2322,
+            "modified_at": "2026-11-09T17:32:56.344900+00:00",
+            "error": null
+        },
+        {
+            "path": "app/intelligent_cycle_tracker/period_logger/next_phase_estimator.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-11-09T17:03:22.324252+00:00",
+            "error": null
+        },
+        {
+            "path": "app/intelligent_cycle_tracker/period_logger/phase_duration_calculator.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-11-09T17:03:22.320242+00:00",
+            "error": null
+        },
+        {
+            "path": "app/intelligent_cycle_tracker/period_logger/phase_identifier.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 2835,
+            "modified_at": "2026-11-09T18:46:44.763913+00:00",
+            "error": null
+        },
+        {
+            "path": "app/intelligent_cycle_tracker/period_logger/phase_information_manager.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-11-09T17:03:22.327249+00:00",
+            "error": null
+        },
+        {
+            "path": "app/main.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 184,
+            "modified_at": "2026-12-02T18:15:22.572355+00:00",
+            "error": null
+        },
+        {
+            "path": "requirements.txt",
+            "category": "documentation",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 22,
+            "modified_at": "2026-11-05T22:41:38.043665+00:00",
+            "error": null
+        }
+    ]
+}

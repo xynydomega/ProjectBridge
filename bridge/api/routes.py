@@ -1,16 +1,18 @@
 from pathlib import Path
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Request
 
 from bridge.project_loader import (
     get_active_project,
     resolve_active_project_path,
     select_active_project_file,
+    register_project,
 )
 from bridge.api.responses import success_response
 from bridge.scanner import traverse_directories
 from bridge.scanner import discover_files, capture_file_metadata, capture_single_file_metadata
 from bridge.file_reader import is_secret_file, is_supported_text_file, validate_readable_file, read_text_file, read_text_file_chunk
 from bridge.project_hierarchy import build_project_hierarchy
+from bridge.watcher import start_project_watcher
 from bridge.file_identifier import ( FILE_CATEGORIES, detect_file_extension, identify_file_category, identify_programming_language, identify_configuration_format, is_binary_file)
 
 router = APIRouter(
@@ -28,6 +30,61 @@ def api_status():
             "status": "online"
         },
         "API is online."
+    )
+
+
+@router.get("/project/pick")
+def pick_and_load_project(request: Request):
+    """Open a native Windows folder picker and load the selected project."""
+
+    try:
+        import tkinter as tk
+        from tkinter import filedialog
+
+        root = tk.Tk()
+        root.withdraw()
+        root.attributes("-topmost", True)
+
+        project_path = filedialog.askdirectory(
+            parent=root,
+            title="Select a Project Folder"
+        )
+
+        root.destroy()
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Could not open the folder picker: {exc}"
+        )
+
+    if not project_path:
+        return success_response(
+            {"cancelled": True},
+            "Folder selection cancelled."
+        )
+
+    success, project, message = register_project(project_path)
+
+    if not success:
+        raise HTTPException(status_code=400, detail=message)
+
+    previous_watcher = getattr(
+        request.app.state, "project_watcher", None
+    )
+
+    if previous_watcher is not None:
+        previous_watcher.stop()
+
+    watcher = start_project_watcher(
+        project["project_id"],
+        project["project_root"]
+    )
+    request.app.state.project_watcher = watcher
+
+    return success_response(
+        {"cancelled": False, "project": project},
+        "Project loaded successfully."
     )
 
 
