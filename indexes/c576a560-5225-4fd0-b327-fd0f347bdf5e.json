@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "indexed_at": "2026-12-09T08:03:39.180118+00:00",
+    "indexed_at": "2026-12-09T15:22:40.207601+00:00",
     "project": {
         "project_id": "c576a560-5225-4fd0-b327-fd0f347bdf5e",
         "project_name": "ProjectBridge",
@@ -15,8 +15,10 @@
         "templates",
         "tests",
         "bridge/api",
+        "frontend/api",
         "frontend/public",
         "frontend/src",
+        "frontend/api/ai",
         "frontend/src/assets"
     ],
     "files": [
@@ -214,8 +216,17 @@
             "category": "source_code",
             "language": "Python",
             "configuration_format": null,
-            "size_bytes": 2137,
-            "modified_at": "2026-12-08T01:47:36.238676+00:00",
+            "size_bytes": 2380,
+            "modified_at": "2026-12-09T14:27:13.905709+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/main.py.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 2380,
+            "modified_at": "2026-12-09T13:44:22.298127+00:00",
             "error": null
         },
         {
@@ -421,8 +432,8 @@
             "category": "configuration",
             "language": null,
             "configuration_format": "JSON",
-            "size_bytes": 713,
-            "modified_at": "2026-12-09T08:03:30.299893+00:00",
+            "size_bytes": 1071,
+            "modified_at": "2026-12-09T15:22:38.001080+00:00",
             "error": null
         },
         {
@@ -534,6 +545,24 @@
             "error": null
         },
         {
+            "path": "frontend/api/ai/file.js",
+            "category": "source_code",
+            "language": "JavaScript",
+            "configuration_format": null,
+            "size_bytes": 1865,
+            "modified_at": "2026-12-09T15:03:58.660104+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/api/ai/tree.js",
+            "category": "source_code",
+            "language": "JavaScript",
+            "configuration_format": null,
+            "size_bytes": 989,
+            "modified_at": "2026-12-09T15:03:58.626094+00:00",
+            "error": null
+        },
+        {
             "path": "frontend/public/favicon.svg",
             "category": "markup",
             "language": null,
@@ -564,6 +593,15 @@
             "path": "frontend/src/App.tsx",
             "category": "source_code",
             "language": "TypeScript",
+            "configuration_format": null,
+            "size_bytes": 8438,
+            "modified_at": "2026-12-09T13:44:22.301124+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/src/App.tsx.bak",
+            "category": "unknown",
+            "language": null,
             "configuration_format": null,
             "size_bytes": 8333,
             "modified_at": "2026-12-09T08:02:59.594362+00:00",
@@ -633,12 +671,30 @@
             "error": null
         },
         {
+            "path": "indexes/91376f03-9546-4daf-befe-28949dde1dbf.json",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": "JSON",
+            "size_bytes": 10411,
+            "modified_at": "2026-12-09T08:04:37.648906+00:00",
+            "error": null
+        },
+        {
+            "path": "indexes/91376f03-9546-4daf-befe-28949dde1dbf.snapshot.json",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": "JSON",
+            "size_bytes": 10143,
+            "modified_at": "2026-12-09T08:04:37.651908+00:00",
+            "error": null
+        },
+        {
             "path": "indexes/c576a560-5225-4fd0-b327-fd0f347bdf5e.snapshot.json",
             "category": "configuration",
             "language": null,
             "configuration_format": "JSON",
-            "size_bytes": 27203,
-            "modified_at": "2026-12-09T08:03:30.303885+00:00",
+            "size_bytes": 29185,
+            "modified_at": "2026-12-09T15:22:38.019073+00:00",
             "error": null
         },
         {
