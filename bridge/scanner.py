@@ -132,3 +132,31 @@ def capture_file_metadata(project_root):
             })
 
     return file_metadata
+
+
+def capture_single_file_metadata(file_path, relative_path=None):
+    """Capture metadata for one file without reading its contents."""
+
+    path = Path(file_path)
+
+    try:
+        file_stats = path.stat()
+
+        return {
+            "path": relative_path or path.name,
+            "size_bytes": file_stats.st_size,
+            "modified_at": datetime.fromtimestamp(
+                file_stats.st_mtime,
+                tz=timezone.utc
+            ).isoformat(),
+            "error": None
+        }
+
+    except OSError as error:
+        return {
+            "path": relative_path or path.name,
+            "size_bytes": None,
+            "modified_at": None,
+            "error": str(error)
+        }
+

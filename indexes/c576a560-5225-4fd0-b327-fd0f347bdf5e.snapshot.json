@@ -1,0 +1,598 @@
+{
+    "directories": [
+        "bridge",
+        "bridge/api",
+        "config",
+        "docs",
+        "indexes",
+        "templates",
+        "tests"
+    ],
+    "files": [
+        {
+            "path": ".gitignore",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 121,
+            "modified_at": "2026-12-06T15:59:08.332211+00:00",
+            "error": null
+        },
+        {
+            "path": "README.md",
+            "category": "documentation",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 19026,
+            "modified_at": "2026-12-08T01:32:29.956413+00:00",
+            "error": null
+        },
+        {
+            "path": "README.md.before-3.2.1.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 11238,
+            "modified_at": "2026-12-07T12:42:39.104571+00:00",
+            "error": null
+        },
+        {
+            "path": "README.md.before-3.2.3.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 13233,
+            "modified_at": "2026-12-07T18:33:52.624766+00:00",
+            "error": null
+        },
+        {
+            "path": "README.md.before-3.2.4.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 15888,
+            "modified_at": "2026-12-08T01:20:16.543088+00:00",
+            "error": null
+        },
+        {
+            "path": "README.md.before-3.2.5.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 17347,
+            "modified_at": "2026-12-08T01:24:00.749489+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/__init__.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-12-06T14:32:58.634763+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/api/__init__.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 2,
+            "modified_at": "2026-12-07T16:43:39.017910+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/api/responses.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 542,
+            "modified_at": "2026-12-07T18:04:55.531097+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/api/routes.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 18478,
+            "modified_at": "2026-12-08T14:13:29.789105+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/api/routes.py.3.2.1.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 1985,
+            "modified_at": "2026-12-07T18:04:55.537610+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/api/routes.py.3.2.2.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 3165,
+            "modified_at": "2026-12-07T18:30:54.672062+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/api/routes.py.3.2.3-route-fix.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 7851,
+            "modified_at": "2026-12-07T23:44:01.023895+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/api/routes.py.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 593,
+            "modified_at": "2026-12-07T17:34:02.366584+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/api/routes.py.before-3.2.4.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 7849,
+            "modified_at": "2026-12-07T23:46:08.976519+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/api/routes.py.before-3.2.5.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 10690,
+            "modified_at": "2026-12-08T01:23:57.655499+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/api/routes.py.before-3.3.1-route-fix.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 13003,
+            "modified_at": "2026-12-08T10:57:25.773005+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/api/routes.py.before-3.3.1.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 13095,
+            "modified_at": "2026-12-08T01:29:08.032759+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/api/routes.py.before-3.3.2-import-fix-2.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 13053,
+            "modified_at": "2026-12-08T11:03:53.645104+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/api/routes.py.before-3.3.2-import-fix.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 13037,
+            "modified_at": "2026-12-08T11:03:26.833730+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/api/routes.py.before-3.3.2.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 13003,
+            "modified_at": "2026-12-08T10:58:24.848538+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/dependencies.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-12-06T14:32:58.666078+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/file_identifier.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 6205,
+            "modified_at": "2026-12-08T12:49:43.602645+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/file_reader.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 9482,
+            "modified_at": "2026-12-08T12:56:16.567182+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/file_reader.py.before-3.3.2.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 4958,
+            "modified_at": "2026-12-07T08:38:21.015847+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/main.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 2137,
+            "modified_at": "2026-12-08T01:47:36.238676+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/project_hierarchy.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 2727,
+            "modified_at": "2026-12-07T23:44:01.023895+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/project_index.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 3927,
+            "modified_at": "2026-12-07T12:38:15.582770+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/project_loader.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 7162,
+            "modified_at": "2026-12-08T10:57:25.773005+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/project_loader.py.before-3.3.1.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 6749,
+            "modified_at": "2026-12-08T01:47:36.238676+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/scanner.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 4170,
+            "modified_at": "2026-12-08T12:47:17.349387+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/watcher.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 7156,
+            "modified_at": "2026-12-08T02:18:03.640226+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/watcher.py.3.2.7.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 7163,
+            "modified_at": "2026-12-08T02:06:56.528500+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/watcher.py.before-snapshot.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 3272,
+            "modified_at": "2026-12-08T02:06:56.528500+00:00",
+            "error": null
+        },
+        {
+            "path": "config/projects.json",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": "JSON",
+            "size_bytes": 713,
+            "modified_at": "2026-12-08T14:34:42.835921+00:00",
+            "error": null
+        },
+        {
+            "path": "config/settings.json",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": "JSON",
+            "size_bytes": 81,
+            "modified_at": "2026-12-06T14:36:27.181297+00:00",
+            "error": null
+        },
+        {
+            "path": "docs/PROJECT_INDEX_FORMAT.md",
+            "category": "documentation",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 1595,
+            "modified_at": "2026-12-07T09:02:57.384359+00:00",
+            "error": null
+        },
+        {
+            "path": "indexes/c576a560-5225-4fd0-b327-fd0f347bdf5e.snapshot.json",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": "JSON",
+            "size_bytes": 20571,
+            "modified_at": "2026-12-08T14:34:42.839915+00:00",
+            "error": null
+        },
+        {
+            "path": "indexes/test-project-001.snapshot.json",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": "JSON",
+            "size_bytes": 47,
+            "modified_at": "2026-12-08T12:57:59.680977+00:00",
+            "error": null
+        },
+        {
+            "path": "requirements.txt",
+            "category": "documentation",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 586,
+            "modified_at": "2026-12-06T14:36:35.838746+00:00",
+            "error": null
+        },
+        {
+            "path": "templates/file.html",
+            "category": "markup",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-12-06T14:34:51.126571+00:00",
+            "error": null
+        },
+        {
+            "path": "templates/index.html",
+            "category": "markup",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-12-06T14:34:51.113571+00:00",
+            "error": null
+        },
+        {
+            "path": "templates/project.html",
+            "category": "markup",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-12-06T14:34:51.121577+00:00",
+            "error": null
+        },
+        {
+            "path": "test_binary_encodings.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 840,
+            "modified_at": "2026-12-07T08:04:40.783828+00:00",
+            "error": null
+        },
+        {
+            "path": "test_encoding.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 901,
+            "modified_at": "2026-12-07T08:30:22.752062+00:00",
+            "error": null
+        },
+        {
+            "path": "test_file_identifier.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 2863,
+            "modified_at": "2026-12-07T07:48:12.824623+00:00",
+            "error": null
+        },
+        {
+            "path": "test_file_reading.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 2412,
+            "modified_at": "2026-12-07T08:50:43.892977+00:00",
+            "error": null
+        },
+        {
+            "path": "test_identifier_integration.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 915,
+            "modified_at": "2026-12-07T08:06:38.884965+00:00",
+            "error": null
+        },
+        {
+            "path": "test_project_index_accuracy.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 1876,
+            "modified_at": "2026-12-07T12:39:15.024507+00:00",
+            "error": null
+        },
+        {
+            "path": "test_read_only.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 1131,
+            "modified_at": "2026-12-07T08:41:43.163332+00:00",
+            "error": null
+        },
+        {
+            "path": "test_secret_exclusions.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 1363,
+            "modified_at": "2026-12-07T08:40:35.790755+00:00",
+            "error": null
+        },
+        {
+            "path": "test_unreadable_files.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 1507,
+            "modified_at": "2026-12-07T08:35:11.841075+00:00",
+            "error": null
+        },
+        {
+            "path": "tests/test_api.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 19923,
+            "modified_at": "2026-12-08T01:29:40.215843+00:00",
+            "error": null
+        },
+        {
+            "path": "tests/test_api.py.3.2.1.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 5164,
+            "modified_at": "2026-12-07T18:15:13.674704+00:00",
+            "error": null
+        },
+        {
+            "path": "tests/test_api.py.3.2.2.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 6868,
+            "modified_at": "2026-12-07T18:30:54.672062+00:00",
+            "error": null
+        },
+        {
+            "path": "tests/test_api.py.before-3.2.4.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 13628,
+            "modified_at": "2026-12-07T23:44:01.023895+00:00",
+            "error": null
+        },
+        {
+            "path": "tests/test_api.py.before-3.2.5-test-fix.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 19856,
+            "modified_at": "2026-12-08T01:29:08.046500+00:00",
+            "error": null
+        },
+        {
+            "path": "tests/test_api.py.before-3.2.5.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 16567,
+            "modified_at": "2026-12-08T01:23:57.660513+00:00",
+            "error": null
+        },
+        {
+            "path": "tests/test_file_chunks.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 6700,
+            "modified_at": "2026-12-08T12:57:56.246942+00:00",
+            "error": null
+        },
+        {
+            "path": "tests/test_file_metadata.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 4722,
+            "modified_at": "2026-12-08T12:49:43.603645+00:00",
+            "error": null
+        },
+        {
+            "path": "tests/test_file_reader.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 4000,
+            "modified_at": "2026-12-08T11:19:18.455677+00:00",
+            "error": null
+        },
+        {
+            "path": "tests/test_file_selection.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 2629,
+            "modified_at": "2026-12-08T10:57:25.773005+00:00",
+            "error": null
+        },
+        {
+            "path": "tests/test_file_validation.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 2310,
+            "modified_at": "2026-12-08T11:03:26.833730+00:00",
+            "error": null
+        },
+        {
+            "path": "tests/test_watcher.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 3744,
+            "modified_at": "2026-12-08T02:18:03.651239+00:00",
+            "error": null
+        },
+        {
+            "path": "tests/test_watcher.py.3.2.7.bak",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 3526,
+            "modified_at": "2026-12-08T01:55:18.847436+00:00",
+            "error": null
+        }
+    ]
+}

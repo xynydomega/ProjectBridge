@@ -228,3 +228,16 @@ def update_project_last_scanned(project_id):
             return timestamp
 
     raise ValueError("Project not found in the project registry.")
+
+def select_active_project_file(relative_path):
+    """Select an existing file using a path relative to the active project."""
+    allowed, target, message = resolve_active_project_path(relative_path)
+
+    if not allowed:
+        return False, None, message
+
+    if not target.is_file():
+        return False, None, "Requested path is not a file."
+
+    return True, target, "Project file selected."
+

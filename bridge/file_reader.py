@@ -224,3 +224,154 @@ def is_secret_file(file_path):
         for pattern in SECRET_FILENAME_PATTERNS
     )
 
+
+
+def validate_readable_file(file_path):
+    """Confirm that a selected file is permitted for text reading."""
+
+    path = Path(file_path)
+
+    if not path.is_file():
+        return False, "Requested path is not a file."
+
+    if is_secret_file(path):
+        return False, "File access is blocked because it may contain secrets."
+
+    if not is_supported_text_file(path):
+        return False, "Unsupported file type. This reader supports text files."
+
+    return True, "File is permitted for reading."
+
+
+def detect_file_encoding(file_path):
+    """Detect a text file's encoding from its BOM or a bounded sample."""
+
+    import codecs
+
+    path = Path(file_path)
+
+    with path.open("rb") as file:
+        sample = file.read(65536)
+
+    # UTF-32 must be checked before UTF-16 because their BOMs overlap.
+    if sample.startswith((b"\xff\xfe\x00\x00", b"\x00\x00\xfe\xff")):
+        return "utf-32"
+
+    if sample.startswith(b"\xef\xbb\xbf"):
+        return "utf-8-sig"
+
+    if sample.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return "utf-16"
+
+    decoder = codecs.getincrementaldecoder("utf-8")()
+
+    try:
+        decoder.decode(sample, final=False)
+        return "utf-8"
+    except UnicodeError:
+        return "cp1252"
+
+def read_text_file_chunk(file_path, start_line=1, max_lines=500):
+    """
+    Read a bounded range of lines without loading the entire file.
+
+    Line numbering starts at 1. Original line endings are preserved.
+    """
+
+    from itertools import islice
+
+    path = Path(file_path)
+
+    if not path.is_file():
+        return {
+            "success": False,
+            "content": None,
+            "encoding": None,
+            "start_line": start_line,
+            "end_line": None,
+            "has_more": False,
+            "error": "File does not exist."
+        }
+
+    if is_secret_file(path):
+        return {
+            "success": False,
+            "content": None,
+            "encoding": None,
+            "start_line": start_line,
+            "end_line": None,
+            "has_more": False,
+            "error": "File excluded because it may contain secrets."
+        }
+
+    if not is_supported_text_file(path):
+        return {
+            "success": False,
+            "content": None,
+            "encoding": None,
+            "start_line": start_line,
+            "end_line": None,
+            "has_more": False,
+            "error": "Unsupported file type."
+        }
+
+    if (
+        not isinstance(start_line, int)
+        or isinstance(start_line, bool)
+        or start_line < 1
+        or not isinstance(max_lines, int)
+        or isinstance(max_lines, bool)
+        or max_lines < 1
+    ):
+        return {
+            "success": False,
+            "content": None,
+            "encoding": None,
+            "start_line": start_line,
+            "end_line": None,
+            "has_more": False,
+            "error": "Invalid line range."
+        }
+
+    try:
+        encoding = detect_file_encoding(path)
+
+        with path.open(
+            "r",
+            encoding=encoding,
+            errors="strict",
+            newline=""
+        ) as file:
+            selected = list(islice(file, start_line - 1, start_line - 1 + max_lines + 1))
+
+        has_more = len(selected) > max_lines
+        selected = selected[:max_lines]
+
+        return {
+            "success": True,
+            "content": "".join(selected),
+            "encoding": encoding,
+            "start_line": start_line,
+            "end_line": start_line + len(selected) - 1 if selected else None,
+            "has_more": has_more,
+            "error": None
+        }
+
+    except FileNotFoundError:
+        error_message = "File does not exist."
+    except PermissionError:
+        error_message = "Permission denied. File cannot be accessed."
+    except UnicodeError:
+        error_message = "File encoding is not supported."
+    except OSError:
+        error_message = "An operating-system error prevented file access."
+
+    return {
+        "success": False,
+        "content": None,
+        "encoding": None,
+        "start_line": start_line,
+        "end_line": None,
+        "has_more": False,
+        "error": error_message
+    }

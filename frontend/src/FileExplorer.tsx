@@ -5,21 +5,35 @@ export interface FileNode {
   name: string
   path: string
   type: 'directory' | 'file'
+  readable?: boolean
   children?: FileNode[]
 }
 
 interface FileExplorerProps {
   nodes: FileNode[]
+  selectedPath: string
+  onSelect: (path: string) => void
 }
 
-function TreeNode({ node, depth }: { node: FileNode; depth: number }) {
-  const [expanded, setExpanded] = useState(true)
+function TreeNode({
+  node,
+  depth,
+  selectedPath,
+  onSelect,
+}: {
+  node: FileNode
+  depth: number
+  selectedPath: string
+  onSelect: (path: string) => void
+}) {
+  const [expanded, setExpanded] = useState(depth === 0)
   const isDirectory = node.type === 'directory'
+  const selected = node.path === selectedPath
 
   return (
     <div className="tree-node">
       <div
-        className="tree-row"
+        className={`tree-row ${selected ? 'selected' : ''} ${!isDirectory && node.readable === false ? 'unreadable' : ''}`}
         style={{ paddingLeft: `${12 + depth * 17}px` }}
       >
         {isDirectory ? (
@@ -39,15 +53,38 @@ function TreeNode({ node, depth }: { node: FileNode; depth: number }) {
           {isDirectory ? '?' : '?'}
         </span>
 
-        <span className="tree-name" title={node.path}>
-          {node.name}
-        </span>
+        {isDirectory ? (
+          <button
+            className="tree-name directory-name"
+            type="button"
+            onClick={() => setExpanded(!expanded)}
+            title={node.path}
+          >
+            {node.name}
+          </button>
+        ) : (
+          <button
+            className="tree-name file-name"
+            type="button"
+            disabled={node.readable === false}
+            onClick={() => onSelect(node.path)}
+            title={node.path}
+          >
+            {node.name}
+          </button>
+        )}
       </div>
 
       {isDirectory && expanded && node.children && node.children.length > 0 && (
         <div className="tree-children">
           {node.children.map((child) => (
-            <TreeNode key={child.path} node={child} depth={depth + 1} />
+            <TreeNode
+              key={child.path}
+              node={child}
+              depth={depth + 1}
+              selectedPath={selectedPath}
+              onSelect={onSelect}
+            />
           ))}
         </div>
       )}
@@ -55,13 +92,15 @@ function TreeNode({ node, depth }: { node: FileNode; depth: number }) {
   )
 }
 
-export default function FileExplorer({ nodes }: FileExplorerProps) {
+export default function FileExplorer({
+  nodes,
+  selectedPath,
+  onSelect,
+}: FileExplorerProps) {
   if (nodes.length === 0) {
     return (
       <div className="explorer-empty">
-        <span className="explorer-empty-icon">?</span>
         <strong>No files to display</strong>
-        <span>The project structure will appear here when the backend is connected.</span>
       </div>
     )
   }
@@ -69,7 +108,13 @@ export default function FileExplorer({ nodes }: FileExplorerProps) {
   return (
     <div className="file-tree">
       {nodes.map((node) => (
-        <TreeNode key={node.path} node={node} depth={0} />
+        <TreeNode
+          key={node.path}
+          node={node}
+          depth={0}
+          selectedPath={selectedPath}
+          onSelect={onSelect}
+        />
       ))}
     </div>
   )

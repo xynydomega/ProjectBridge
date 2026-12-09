@@ -1,15 +1,17 @@
+from pathlib import Path
 from fastapi import APIRouter, HTTPException, Query
 
 from bridge.project_loader import (
     get_active_project,
-    resolve_active_project_path
+    resolve_active_project_path,
+    select_active_project_file,
 )
 from bridge.api.responses import success_response
 from bridge.scanner import traverse_directories
-from bridge.scanner import discover_files, capture_file_metadata
-from bridge.file_reader import is_secret_file, is_supported_text_file, read_text_file
+from bridge.scanner import discover_files, capture_file_metadata, capture_single_file_metadata
+from bridge.file_reader import is_secret_file, is_supported_text_file, validate_readable_file, read_text_file, read_text_file_chunk
 from bridge.project_hierarchy import build_project_hierarchy
-from bridge.file_identifier import ( FILE_CATEGORIES, identify_file_category, identify_programming_language, identify_configuration_format, is_binary_file)
+from bridge.file_identifier import ( FILE_CATEGORIES, detect_file_extension, identify_file_category, identify_programming_language, identify_configuration_format, is_binary_file)
 
 router = APIRouter(
     prefix="/api/v1",
@@ -203,10 +205,27 @@ def retrieve_project_files():
 
         info = metadata.get(relative_path, {})
 
+        extension = detect_file_extension(file_path)
+        language = identify_programming_language(file_path)
+        configuration_format = identify_configuration_format(file_path)
+        category = identify_file_category(file_path)
+
+        format_name = (
+            language
+            or configuration_format
+            or (extension.lstrip(".").upper() if extension else Path(file_path).name)
+        )
+
         files.append({
             "path": relative_path,
             "size_bytes": info.get("size_bytes"),
             "modified_at": info.get("modified_at"),
+            "extension": extension,
+            "format": format_name,
+            "category": category,
+            "programming_language": language,
+            "configuration_format": configuration_format,
+            "is_binary": is_binary_file(file_path),
             "readable": is_supported_text_file(file_path),
         })
 
@@ -220,6 +239,77 @@ def retrieve_project_files():
     )
 
 
+
+@router.get("/project/file/metadata")
+def retrieve_project_file_metadata(
+    path: str = Query(..., min_length=1)
+):
+    """Return metadata for one project file without reading its contents."""
+
+    project = get_active_project()
+
+    if project is None:
+        raise HTTPException(status_code=404, detail="No active project.")
+
+    allowed, resolved_path, message = select_active_project_file(path)
+
+    if not allowed:
+        status_code = (
+            403 if "not permitted" in message or "outside" in message
+            else 404
+        )
+        raise HTTPException(status_code=status_code, detail=message)
+
+    if is_secret_file(resolved_path):
+        raise HTTPException(
+            status_code=403,
+            detail="File excluded because it may contain secrets."
+        )
+
+    metadata = capture_single_file_metadata(resolved_path, path)
+
+    if metadata["error"]:
+        error_message = metadata["error"]
+
+        if isinstance(error_message, str) and "denied" in error_message.lower():
+            status_code = 403
+        elif not resolved_path.exists():
+            status_code = 404
+        else:
+            status_code = 422
+
+        raise HTTPException(status_code=status_code, detail=error_message)
+
+    extension = detect_file_extension(resolved_path)
+    language = identify_programming_language(resolved_path)
+    configuration_format = identify_configuration_format(resolved_path)
+    category = identify_file_category(resolved_path)
+
+    format_name = (
+        language
+        or configuration_format
+        or (extension.lstrip(".").upper() if extension else resolved_path.name)
+    )
+
+    return success_response(
+        {
+            "project_id": project["project_id"],
+            "path": path,
+            "name": resolved_path.name,
+            "size_bytes": metadata["size_bytes"],
+            "modified_at": metadata["modified_at"],
+            "extension": extension,
+            "format": format_name,
+            "category": category,
+            "programming_language": language,
+            "configuration_format": configuration_format,
+            "is_binary": is_binary_file(resolved_path),
+            "readable": is_supported_text_file(resolved_path),
+        },
+        "Project file metadata retrieved."
+    )
+
+
 @router.get("/project/file")
 def retrieve_project_file(path: str = Query(..., min_length=1)):
     """Read one permitted text file so the chatbot can inspect its contents."""
@@ -229,25 +319,25 @@ def retrieve_project_file(path: str = Query(..., min_length=1)):
     if project is None:
         raise HTTPException(status_code=404, detail="No active project.")
 
-    allowed, resolved_path, message = resolve_active_project_path(path)
+    allowed, resolved_path, message = select_active_project_file(path)
 
     if not allowed:
         status_code = 403 if "not permitted" in message or "outside" in message else 404
         raise HTTPException(status_code=status_code, detail=message)
 
-    if not resolved_path.is_file():
-        raise HTTPException(status_code=404, detail="Requested path is not a file.")
+    permitted, validation_message = validate_readable_file(resolved_path)
 
-    if is_secret_file(resolved_path):
-        raise HTTPException(
-            status_code=403,
-            detail="File access is blocked because it may contain secrets."
-        )
+    if not permitted:
+        if "secret" in validation_message.lower():
+            status_code = 403
+        elif "unsupported" in validation_message.lower():
+            status_code = 415
+        else:
+            status_code = 404
 
-    if not is_supported_text_file(resolved_path):
         raise HTTPException(
-            status_code=415,
-            detail="Unsupported file type. This reader supports text files."
+            status_code=status_code,
+            detail=validation_message
         )
 
     result = read_text_file(resolved_path)
@@ -276,6 +366,79 @@ def retrieve_project_file(path: str = Query(..., min_length=1)):
             "content": result["content"],
         },
         "Project file retrieved."
+    )
+
+
+@router.get("/project/file/chunk")
+def retrieve_project_file_chunk(
+    path: str = Query(..., min_length=1),
+    start_line: int = Query(1, ge=1),
+    max_lines: int = Query(500, ge=1, le=2000)
+):
+    """Retrieve a bounded section of a permitted project text file."""
+
+    project = get_active_project()
+
+    if project is None:
+        raise HTTPException(status_code=404, detail="No active project.")
+
+    allowed, resolved_path, message = select_active_project_file(path)
+
+    if not allowed:
+        status_code = (
+            403 if "not permitted" in message or "outside" in message
+            else 404
+        )
+        raise HTTPException(status_code=status_code, detail=message)
+
+    permitted, validation_message = validate_readable_file(resolved_path)
+
+    if not permitted:
+        if "secret" in validation_message.lower():
+            status_code = 403
+        elif "unsupported" in validation_message.lower():
+            status_code = 415
+        else:
+            status_code = 404
+
+        raise HTTPException(
+            status_code=status_code,
+            detail=validation_message
+        )
+
+    result = read_text_file_chunk(
+        resolved_path,
+        start_line=start_line,
+        max_lines=max_lines
+    )
+
+    if not result["success"]:
+        error_message = result["error"] or "File chunk could not be read."
+
+        if "secret" in error_message.lower():
+            status_code = 403
+        elif "unsupported" in error_message.lower():
+            status_code = 415
+        elif "does not exist" in error_message.lower():
+            status_code = 404
+        elif "Permission denied" in error_message:
+            status_code = 403
+        else:
+            status_code = 422
+
+        raise HTTPException(status_code=status_code, detail=error_message)
+
+    return success_response(
+        {
+            "project_id": project["project_id"],
+            "path": path,
+            "encoding": result["encoding"],
+            "start_line": result["start_line"],
+            "end_line": result["end_line"],
+            "has_more": result["has_more"],
+            "content": result["content"]
+        },
+        "Project file chunk retrieved."
     )
 
 

@@ -1,0 +1,110 @@
+import os
+from pathlib import Path
+from threading import Lock, Timer
+
+from watchdog.events import FileSystemEventHandler
+from watchdog.observers import Observer
+
+from bridge.file_reader import is_secret_file
+from bridge.project_index import save_project_index
+from bridge.project_loader import update_project_last_scanned
+
+
+IGNORED_DIRECTORIES = {
+    ".venv", "venv", "env", "__pycache__", ".git",
+    "node_modules", ".idea", ".vscode", "dist", "build",
+    ".pytest_cache", ".mypy_cache", "indexes",
+}
+
+IGNORED_EXTENSIONS = {".pyc", ".pyo", ".log"}
+
+
+class ProjectChangeHandler(FileSystemEventHandler):
+    def __init__(self, project_id, project_root, debounce_seconds=1.0):
+        self.project_id = project_id
+        self.project_root = Path(project_root).resolve()
+        self.debounce_seconds = debounce_seconds
+        self._lock = Lock()
+        self._timer = None
+
+    def _is_relevant(self, path):
+        try:
+            target = Path(os.path.abspath(path))
+            relative = target.relative_to(self.project_root)
+        except (ValueError, OSError):
+            return False
+
+        if any(part.lower() in IGNORED_DIRECTORIES for part in relative.parts):
+            return False
+
+        if relative.suffix.lower() in IGNORED_EXTENSIONS:
+            return False
+
+        if is_secret_file(relative):
+            return False
+
+        return True
+
+    def on_any_event(self, event):
+        if event.event_type not in {"created", "modified", "deleted", "moved"}:
+            return
+
+        paths = [event.src_path]
+        if getattr(event, "dest_path", None):
+            paths.append(event.dest_path)
+
+        if not any(self._is_relevant(path) for path in paths):
+            return
+
+        self._schedule_refresh()
+
+    def _schedule_refresh(self):
+        with self._lock:
+            if self._timer is not None:
+                self._timer.cancel()
+
+            self._timer = Timer(
+                self.debounce_seconds,
+                self._refresh_project
+            )
+            self._timer.daemon = True
+            self._timer.start()
+
+    def _refresh_project(self):
+        try:
+            save_project_index(self.project_id)
+            update_project_last_scanned(self.project_id)
+        except Exception:
+            # A later filesystem event can trigger another refresh.
+            pass
+
+    def cancel_pending(self):
+        with self._lock:
+            if self._timer is not None:
+                self._timer.cancel()
+                self._timer = None
+
+
+class ProjectWatcher:
+    def __init__(self, project_id, project_root):
+        self.handler = ProjectChangeHandler(project_id, project_root)
+        self.observer = Observer()
+        self.observer.schedule(
+            self.handler,
+            str(Path(project_root).resolve()),
+            recursive=True
+        )
+
+    def start(self):
+        self.observer.start()
+        return self
+
+    def stop(self):
+        self.handler.cancel_pending()
+        self.observer.stop()
+        self.observer.join(timeout=5)
+
+
+def start_project_watcher(project_id, project_root):
+    watcher = ProjectWatcher(project_id, project_root)
+    return watcher.start()

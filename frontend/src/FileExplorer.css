@@ -1,6 +1,6 @@
 .file-tree {
   padding: 5px 0 16px;
-  overflow-y: auto;
+  overflow: auto;
 }
 
 .tree-row {
@@ -14,21 +14,21 @@
   white-space: nowrap;
 }
 
+.tree-row:hover { background: #202631; }
+.tree-row.selected { background: #26344b; color: #e4edff; }
+
 .tree-toggle {
   width: 13px;
+  flex-shrink: 0;
   padding: 0;
   border: 0;
   color: #8995a7;
   background: transparent;
   cursor: pointer;
   font-size: 16px;
-  line-height: 1;
 }
 
-.tree-spacer {
-  width: 13px;
-  flex-shrink: 0;
-}
+.tree-spacer { width: 13px; flex-shrink: 0; }
 
 .tree-icon {
   width: 15px;
@@ -37,49 +37,27 @@
   font-size: 12px;
 }
 
-.tree-icon.folder {
-  color: #83a5ed;
-}
-
-.tree-icon.file {
-  color: #8290a3;
-}
+.tree-icon.folder { color: #83a5ed; }
+.tree-icon.file { color: #8290a3; }
 
 .tree-name {
   overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
   text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  font: inherit;
 }
 
-.tree-row:hover {
-  background: #202631;
+.tree-name:disabled {
+  color: #596272;
+  cursor: not-allowed;
 }
 
-.explorer-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 9px;
-  margin: 22px 14px;
-  padding: 22px 13px;
-  border: 1px dashed #343c49;
-  border-radius: 8px;
-  text-align: center;
-}
-
-.explorer-empty-icon {
-  color: #83a5ed;
-  font-size: 25px;
-}
-
-.explorer-empty strong {
-  color: #cbd2de;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.explorer-empty > span:last-child {
-  max-width: 205px;
-  color: #788394;
-  font-size: 11px;
-  line-height: 1.6;
-}
+.tree-row.unreadable .tree-icon { color: #596272; }
+.directory-name { font-weight: 500; }
+.file-name { flex: 1; }

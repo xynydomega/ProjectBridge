@@ -209,6 +209,22 @@ def is_binary_file(file_path, sample_size=8192):
         if not sample:
             return False
 
+        binary_signatures = (
+            b"\x89PNG\r\n\x1a\n",
+            b"\xff\xd8\xff",
+            b"GIF87a",
+            b"GIF89a",
+            b"RIFF",
+            b"%PDF-",
+            b"PK\x03\x04",
+            b"\x1f\x8b",
+            b"MZ",
+            b"\x7fELF",
+        )
+
+        if any(sample.startswith(signature) for signature in binary_signatures):
+            return True
+
         if b"\x00" in sample:
             if sample.startswith((
                 b"\xff\xfe",
