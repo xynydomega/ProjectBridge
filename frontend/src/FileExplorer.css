@@ -1,0 +1,85 @@
+.file-tree {
+  padding: 5px 0 16px;
+  overflow-y: auto;
+}
+
+.tree-row {
+  min-height: 31px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 12px;
+  color: #aeb8c7;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.tree-toggle {
+  width: 13px;
+  padding: 0;
+  border: 0;
+  color: #8995a7;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.tree-spacer {
+  width: 13px;
+  flex-shrink: 0;
+}
+
+.tree-icon {
+  width: 15px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 12px;
+}
+
+.tree-icon.folder {
+  color: #83a5ed;
+}
+
+.tree-icon.file {
+  color: #8290a3;
+}
+
+.tree-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tree-row:hover {
+  background: #202631;
+}
+
+.explorer-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  margin: 22px 14px;
+  padding: 22px 13px;
+  border: 1px dashed #343c49;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.explorer-empty-icon {
+  color: #83a5ed;
+  font-size: 25px;
+}
+
+.explorer-empty strong {
+  color: #cbd2de;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.explorer-empty > span:last-child {
+  max-width: 205px;
+  color: #788394;
+  font-size: 11px;
+  line-height: 1.6;
+}
