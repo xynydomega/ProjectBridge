@@ -1,0 +1,42 @@
+﻿# Project Bridge
+
+> Project Bridge is a live, read-only mirror of an active local software project. It exposes the project's directory structure and provides access to project files through a public web interface and API.
+
+## Purpose
+
+Project Bridge allows an external reader or AI assistant to inspect a project's structure and retrieve its files without requiring the project to be uploaded manually.
+
+The active project is hosted on the owner's computer. The backend exposes project data through a public connection.
+
+## Public Project Information
+
+- Project homepage: https://project-bridge-nine.vercel.app/
+- Plain-text project structure: https://project-bridge-nine.vercel.app/public-project.txt
+- JSON project structure API: https://project-bridge-nine.vercel.app/api/content
+
+## Reading Project Files
+
+Individual files can be requested through:
+
+- https://project-bridge-nine.vercel.app/api/ai/file?path=PATH
+
+Replace PATH with the project-relative file path, URL-encoded as required.
+
+The file endpoint returns the requested file content when the backend is online and the file is available.
+
+## Project Architecture
+
+- Frontend: React, TypeScript, and Vite.
+- Hosting: Vercel.
+- Backend: Python FastAPI.
+- Local project connection: Tailscale Funnel.
+- Project hierarchy: generated from the active local project.
+- File access: provided through read-only API requests.
+
+## Availability
+
+The live project data depends on the owner's computer and backend being online. If the backend is offline, live project information and file retrieval may be unavailable.
+
+## Access
+
+The endpoints documented here are public. Do not place passwords, credentials, private keys, or other secrets in publicly accessible project files.
