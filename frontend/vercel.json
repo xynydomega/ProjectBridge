@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/public-project.txt",
+      "destination": "/api/public-project-text"
+    },
+    {
       "source": "/",
       "destination": "/api/public-page"
     }
