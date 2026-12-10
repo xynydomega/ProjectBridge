@@ -336,7 +336,7 @@
             "language": null,
             "configuration_format": "JSON",
             "size_bytes": 1071,
-            "modified_at": "2026-12-09T15:22:38.001080+00:00",
+            "modified_at": "2026-12-10T03:38:31.539418+00:00",
             "error": null
         },
         {
@@ -400,6 +400,15 @@
             "configuration_format": null,
             "size_bytes": 989,
             "modified_at": "2026-12-09T15:03:58.626094+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/api/public-page.js",
+            "category": "source_code",
+            "language": "JavaScript",
+            "configuration_format": null,
+            "size_bytes": 3516,
+            "modified_at": "2026-12-10T03:37:40.524246+00:00",
             "error": null
         },
         {
@@ -565,6 +574,15 @@
             "error": null
         },
         {
+            "path": "frontend/vercel.json",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": "JSON",
+            "size_bytes": 105,
+            "modified_at": "2026-12-10T03:31:15.799446+00:00",
+            "error": null
+        },
+        {
             "path": "frontend/vite.config.ts",
             "category": "source_code",
             "language": "TypeScript",
@@ -596,8 +614,8 @@
             "category": "configuration",
             "language": null,
             "configuration_format": "JSON",
-            "size_bytes": 29185,
-            "modified_at": "2026-12-09T15:22:38.019073+00:00",
+            "size_bytes": 29815,
+            "modified_at": "2026-12-10T03:38:31.542413+00:00",
             "error": null
         },
         {

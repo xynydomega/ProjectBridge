@@ -23,6 +23,16 @@ export default async function handler(req, res) {
     let projectName = "Project data unavailable";
     let treeMarkup = "<p>The active project structure is currently unavailable.</p>";
 
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
     if (backend) {
       try {
         const upstream = await fetch(
@@ -40,16 +50,6 @@ export default async function handler(req, res) {
 
           if (payload?.success && hierarchy) {
             projectName = data.project_name || hierarchy.name || projectName;
-
-            function escapeHtml(value) {
-              return String(value).replace(/[&<>"']/g, character => ({
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;"
-              })[character]);
-            }
 
             function renderNode(node) {
               const isDirectory = node.type === "directory";
