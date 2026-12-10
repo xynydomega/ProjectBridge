@@ -268,6 +268,15 @@ function App() {
         </div>
         <span>{lastUpdated ? `Last checked ${lastUpdated}` : 'Project Bridge Viewer'}</span>
       </footer>
+
+      <a
+        className="project-index-link"
+        href="/browse/"
+        target="_blank"
+        rel="noreferrer"
+      >
+        Browse complete project directory ?
+      </a>
     </main>
   )
 }

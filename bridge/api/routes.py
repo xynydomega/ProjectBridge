@@ -26,7 +26,14 @@ router = APIRouter(
 def _html_page(request, title, description, body):
     """Render a complete, independently indexable HTML page."""
 
-    base_url = str(request.base_url).rstrip("/")
+    forwarded_host = request.headers.get("x-forwarded-host")
+    forwarded_proto = request.headers.get("x-forwarded-proto", "https")
+
+    base_url = (
+        f"{forwarded_proto}://{forwarded_host}"
+        if forwarded_host
+        else str(request.base_url).rstrip("/")
+    )
     canonical = base_url + request.url.path
 
     return HTMLResponse(
@@ -113,11 +120,17 @@ def browse_project_folder(request: Request, relative_path: str = "."):
         if child["type"] == "directory":
             href = "/api/v1/browse/" + quote(child_path, safe="/") + "/"
             links.append(f'<li>?? <a href="{href}">{name}/</a></li>')
-        elif child.get("readable"):
+        elif child["type"] == "file":
             href = "/api/v1/source/" + quote(child_path, safe="/")
-            links.append(f'<li>?? <a href="{href}">{name}</a></li>')
-        else:
-            links.append(f'<li>?? {name} <small>(not readable)</small></li>')
+            availability = (
+                ""
+                if child.get("readable")
+                else " <small>(preview unavailable)</small>"
+            )
+            links.append(
+                f'<li>?? <a href="{href}">{name}</a>{availability}</li>'
+            )
+
 
     breadcrumbs = ['<a href="/api/v1/browse/">Project root</a>']
     if normalized != ".":
@@ -149,48 +162,72 @@ def browse_project_folder(request: Request, relative_path: str = "."):
 
 @router.get("/source/{relative_path:path}", response_class=HTMLResponse)
 def browse_project_file(request: Request, relative_path: str):
-    """Serve a permitted project file as an indexable HTML page."""
+    """Give every permitted project file its own HTML URL."""
 
     project = get_active_project()
     if project is None:
         raise HTTPException(status_code=404, detail="No active project.")
 
-    # Reuse the existing file reader and all its permission checks.
-    result = retrieve_project_file(path=relative_path)
-    data = result["data"]
+    allowed, resolved_path, message = resolve_active_project_path(relative_path)
+
+    if not allowed:
+        status = 403 if "not permitted" in message or "outside" in message else 404
+        raise HTTPException(status_code=status, detail=message)
+
+    if not resolved_path.is_file() or is_secret_file(resolved_path):
+        raise HTTPException(status_code=404, detail="File is not available.")
 
     project_name = project.get("project_name") or "Project"
-    filename = Path(relative_path).name
-    content = html_escape(data["content"])
-    language = html_escape(Path(relative_path).suffix.lstrip(".") or "text")
-
+    filename = resolved_path.name
     parent = Path(relative_path).parent.as_posix()
+
     parent_url = (
         "/api/v1/browse/"
         if parent == "."
         else "/api/v1/browse/" + quote(parent, safe="/") + "/"
     )
 
-    body = f"""
+    result = read_text_file(resolved_path)
+
+    if result.get("success"):
+        content = html_escape(result.get("content") or "")
+        language = html_escape(resolved_path.suffix.lstrip(".") or "text")
+
+        body = f"""
 <header>
 <nav><a href="/api/v1/browse/">Project root</a> /
 <a href="{parent_url}">Parent folder</a></nav>
 <h1>{html_escape(filename)}</h1>
-<p><small>{html_escape(relative_path)} ? {html_escape(project_name)}</small></p>
+<p><small>{html_escape(relative_path)} | {html_escape(project_name)}</small></p>
 </header>
 <main>
 <pre><code class="language-{language}">{content}</code></pre>
 </main>
-<footer><small>Project Bridge ? Live source file</small></footer>
+"""
+    else:
+        size = resolved_path.stat().st_size
+        reason = html_escape(result.get("error") or "Preview unavailable.")
+
+        body = f"""
+<header>
+<nav><a href="/api/v1/browse/">Project root</a> /
+<a href="{parent_url}">Parent folder</a></nav>
+<h1>{html_escape(filename)}</h1>
+<p><small>{html_escape(relative_path)} | {html_escape(project_name)}</small></p>
+</header>
+<main>
+<p>This file has its own URL, but its contents cannot be displayed as text.</p>
+<p>File size: {size:,} bytes</p>
+<p>Reason: {reason}</p>
+</main>
 """
 
     return _html_page(
         request,
         f"{filename} | {project_name}",
-        f"Source file {relative_path} in {project_name}.",
+        f"Project file {relative_path} in {project_name}.",
         body
     )
-
 
 
 @router.get("/")

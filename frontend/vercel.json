@@ -1,8 +1,28 @@
 {
   "rewrites": [
     {
+      "source": "/browse",
+      "destination": "/api/browse"
+    },
+    {
+      "source": "/browse/:path*",
+      "destination": "/api/browse?path=:path*"
+    },
+    {
       "source": "/source/:path*",
-      "destination": "/api/ai/file?path=:path*"
+      "destination": "/api/source?path=:path*"
+    },
+    {
+      "source": "/api/v1/browse",
+      "destination": "/api/browse"
+    },
+    {
+      "source": "/api/v1/browse/:path*",
+      "destination": "/api/browse?path=:path*"
+    },
+    {
+      "source": "/api/v1/source/:path*",
+      "destination": "/api/source?path=:path*"
     },
     {
       "source": "/public-project.txt",
