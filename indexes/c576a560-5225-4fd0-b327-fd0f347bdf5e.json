@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "indexed_at": "2026-12-10T03:38:33.638082+00:00",
+    "indexed_at": "2026-12-10T03:47:58.646465+00:00",
     "project": {
         "project_id": "c576a560-5225-4fd0-b327-fd0f347bdf5e",
         "project_name": "ProjectBridge",
@@ -433,7 +433,7 @@
             "language": null,
             "configuration_format": "JSON",
             "size_bytes": 1071,
-            "modified_at": "2026-12-10T03:38:31.539418+00:00",
+            "modified_at": "2026-12-10T03:47:56.548115+00:00",
             "error": null
         },
         {
@@ -549,8 +549,8 @@
             "category": "source_code",
             "language": "TypeScript",
             "configuration_format": null,
-            "size_bytes": 278,
-            "modified_at": "2026-12-09T07:30:35.341694+00:00",
+            "size_bytes": 625,
+            "modified_at": "2026-12-10T03:45:20.621461+00:00",
             "error": null
         },
         {
@@ -558,8 +558,8 @@
             "category": "source_code",
             "language": "JavaScript",
             "configuration_format": null,
-            "size_bytes": 3516,
-            "modified_at": "2026-12-10T03:37:40.524246+00:00",
+            "size_bytes": 3524,
+            "modified_at": "2026-12-10T03:43:42.471614+00:00",
             "error": null
         },
         {
@@ -712,7 +712,7 @@
             "language": null,
             "configuration_format": "JSON",
             "size_bytes": 29815,
-            "modified_at": "2026-12-10T03:38:31.542413+00:00",
+            "modified_at": "2026-12-10T03:47:56.550134+00:00",
             "error": null
         },
         {

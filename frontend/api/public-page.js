@@ -10,7 +10,7 @@ export default async function handler(req, res) {
   const origin = `${protocol}://${host}`;
 
   try {
-    const shellResponse = await fetch(`${origin}/index.html`, {
+    const shellResponse = await fetch(`${origin}/app-shell.html`, {
       cache: "no-store"
     });
 
@@ -91,7 +91,7 @@ export default async function handler(req, res) {
     const rootPattern = /<div\s+id=["']root["']\s*>\s*<\/div>/i;
 
     if (!rootPattern.test(html)) {
-      throw new Error("Could not find the React root element in index.html.");
+      throw new Error("Could not find the React root element in app-shell.html.");
     }
 
     html = html.replace(rootPattern, `<div id="root">${publicContent}</div>`);
