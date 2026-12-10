@@ -1,5 +1,8 @@
 from pathlib import Path
 from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi.responses import HTMLResponse
+from html import escape as html_escape
+from urllib.parse import quote
 
 from bridge.project_loader import (
     get_active_project,
@@ -19,6 +22,175 @@ router = APIRouter(
     prefix="/api/v1",
     tags=["Project Access API"]
 )
+
+def _html_page(request, title, description, body):
+    """Render a complete, independently indexable HTML page."""
+
+    base_url = str(request.base_url).rstrip("/")
+    canonical = base_url + request.url.path
+
+    return HTMLResponse(
+        content=f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html_escape(title)}</title>
+<meta name="description" content="{html_escape(description)}">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="{html_escape(canonical, quote=True)}">
+<style>
+body {{ max-width: 1100px; margin: 40px auto; padding: 0 20px;
+       font-family: system-ui, sans-serif; line-height: 1.6; color: #222; }}
+a {{ color: #1769aa; text-decoration: none; }}
+a:hover {{ text-decoration: underline; }}
+nav {{ margin-bottom: 24px; }}
+li {{ margin: 7px 0; }}
+pre {{ overflow-x: auto; padding: 20px; background: #f4f4f4;
+       border-radius: 8px; white-space: pre; }}
+code {{ font-family: Consolas, monospace; }}
+small {{ color: #666; }}
+</style>
+</head>
+<body>
+{body}
+</body>
+</html>"""
+    )
+
+
+@router.get("/browse", response_class=HTMLResponse)
+@router.get("/browse/", response_class=HTMLResponse)
+@router.get("/browse/{relative_path:path}", response_class=HTMLResponse)
+def browse_project_folder(request: Request, relative_path: str = "."):
+    """Serve an indexable HTML page for a project directory."""
+
+    project = get_active_project()
+    if project is None:
+        raise HTTPException(status_code=404, detail="No active project.")
+
+    allowed, folder, message = resolve_active_project_path(relative_path)
+    if not allowed:
+        status = 403 if "not permitted" in message or "outside" in message else 404
+        raise HTTPException(status_code=status, detail=message)
+
+    if not folder.is_dir():
+        raise HTTPException(status_code=404, detail="Requested path is not a folder.")
+
+    root = Path(project["project_root"]).resolve()
+    project_name = project.get("project_name") or root.name
+    hierarchy = build_project_hierarchy(root, project_name)
+    normalized = Path(relative_path).as_posix()
+
+    def find_node(node):
+        if node.get("path") == normalized:
+            return node
+        for child in node.get("children", []):
+            found = find_node(child)
+            if found is not None:
+                return found
+        return None
+
+    current = find_node(hierarchy)
+    if current is None or current.get("type") != "directory":
+        raise HTTPException(status_code=404, detail="Folder is not in the permitted hierarchy.")
+
+    links = []
+
+    if normalized != ".":
+        parent = Path(normalized).parent.as_posix()
+        parent_url = (
+            "/api/v1/browse/"
+            if parent == "."
+            else "/api/v1/browse/" + quote(parent, safe="/") + "/"
+        )
+        links.append(f'<li><a href="{parent_url}">.. (Parent folder)</a></li>')
+
+    for child in current.get("children", []):
+        child_path = child["path"]
+        name = html_escape(child["name"])
+
+        if child["type"] == "directory":
+            href = "/api/v1/browse/" + quote(child_path, safe="/") + "/"
+            links.append(f'<li>?? <a href="{href}">{name}/</a></li>')
+        elif child.get("readable"):
+            href = "/api/v1/source/" + quote(child_path, safe="/")
+            links.append(f'<li>?? <a href="{href}">{name}</a></li>')
+        else:
+            links.append(f'<li>?? {name} <small>(not readable)</small></li>')
+
+    breadcrumbs = ['<a href="/api/v1/browse/">Project root</a>']
+    if normalized != ".":
+        current_path = ""
+        for part in Path(normalized).parts:
+            current_path = f"{current_path}/{part}".strip("/")
+            href = "/api/v1/browse/" + quote(current_path, safe="/") + "/"
+            breadcrumbs.append(f'<a href="{href}">{html_escape(part)}</a>')
+
+    body = f"""
+<header>
+<h1>{html_escape(project_name)}</h1>
+<nav>{' / '.join(breadcrumbs)}</nav>
+</header>
+<main>
+<h2>{html_escape(current['name'])}/</h2>
+<ul>{''.join(links) if links else '<li>This folder is empty.</li>'}</ul>
+</main>
+<footer><small>Project Bridge ? Live project directory</small></footer>
+"""
+
+    return _html_page(
+        request,
+        f"{current['name']} | {project_name}",
+        f"Files and folders inside {current['name']} in {project_name}.",
+        body
+    )
+
+
+@router.get("/source/{relative_path:path}", response_class=HTMLResponse)
+def browse_project_file(request: Request, relative_path: str):
+    """Serve a permitted project file as an indexable HTML page."""
+
+    project = get_active_project()
+    if project is None:
+        raise HTTPException(status_code=404, detail="No active project.")
+
+    # Reuse the existing file reader and all its permission checks.
+    result = retrieve_project_file(path=relative_path)
+    data = result["data"]
+
+    project_name = project.get("project_name") or "Project"
+    filename = Path(relative_path).name
+    content = html_escape(data["content"])
+    language = html_escape(Path(relative_path).suffix.lstrip(".") or "text")
+
+    parent = Path(relative_path).parent.as_posix()
+    parent_url = (
+        "/api/v1/browse/"
+        if parent == "."
+        else "/api/v1/browse/" + quote(parent, safe="/") + "/"
+    )
+
+    body = f"""
+<header>
+<nav><a href="/api/v1/browse/">Project root</a> /
+<a href="{parent_url}">Parent folder</a></nav>
+<h1>{html_escape(filename)}</h1>
+<p><small>{html_escape(relative_path)} ? {html_escape(project_name)}</small></p>
+</header>
+<main>
+<pre><code class="language-{language}">{content}</code></pre>
+</main>
+<footer><small>Project Bridge ? Live source file</small></footer>
+"""
+
+    return _html_page(
+        request,
+        f"{filename} | {project_name}",
+        f"Source file {relative_path} in {project_name}.",
+        body
+    )
+
 
 
 @router.get("/")
