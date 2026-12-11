@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/source/:path*",
+      "destination": "/api/ai/file?path=:path*"
+    },
+    {
+      "source": "/public-project.txt",
+      "destination": "/api/public-project-text"
+    },
+    {
+      "source": "/",
+      "destination": "/api/public-page"
+    }
+  ]
+}

@@ -1,3 +1,6 @@
+from dotenv import load_dotenv
+load_dotenv()
+
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -6,6 +9,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.responses import JSONResponse
 
 from bridge.api.routes import router as api_router
+from bridge.ai.routes import router as ai_router
 from bridge.api.responses import error_response
 from bridge.project_loader import get_active_project
 from bridge.watcher import start_project_watcher
@@ -77,6 +81,7 @@ async def general_exception_handler(request: Request, exc: Exception):
 
 
 app.include_router(api_router)
+app.include_router(ai_router)
 
 
 @app.get("/")
@@ -90,3 +95,4 @@ def home():
 @app.get("/health")
 def health():
     return {"status": "healthy"}
+

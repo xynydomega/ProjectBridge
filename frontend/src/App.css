@@ -342,3 +342,103 @@
   color: #ffffff;
   background: #202631;
 }
+
+
+/* Three independently scrollable workspace panels. */
+.app-shell {
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 360px;
+  flex: 1;
+  min-height: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.sidebar,
+.viewer {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sidebar > :nth-child(2) {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.viewer {
+  min-width: 0;
+}
+
+.viewer .code-view {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panel-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.workspace.expanded-files {
+  grid-template-columns: minmax(0, 1fr);
+}
+.workspace.expanded-files .viewer,
+.workspace.expanded-files .chat-panel {
+  display: none;
+}
+
+.workspace.expanded-viewer {
+  grid-template-columns: minmax(0, 1fr);
+}
+.workspace.expanded-viewer .sidebar,
+.workspace.expanded-viewer .chat-panel {
+  display: none;
+}
+
+.workspace.expanded-chat {
+  grid-template-columns: minmax(0, 1fr);
+}
+.workspace.expanded-chat .sidebar,
+.workspace.expanded-chat .viewer {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: 210px minmax(0, 1fr) 310px;
+  }
+}
+
+@media (max-width: 700px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(150px, 22vh) minmax(250px, 1fr) minmax(300px, 45vh);
+    height: 0;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid #292f3a;
+  }
+
+  .chat-panel {
+    border-left: 0;
+    border-top: 1px solid #292f3a;
+  }
+
+  .workspace.expanded-files,
+  .workspace.expanded-viewer,
+  .workspace.expanded-chat {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,690 @@
+
+===========================================================================
+bridge/project_loader.py
+===========================================================================
+
+
+FUNCTION: get_active_project
+SIGNATURE: 
+IMPLEMENTATION:
+
+def get_active_project():
+    """Retrieve the currently loaded project."""
+
+    registry = load_project_registry()
+
+    loaded_projects = [
+        project
+        for project in registry["projects"]
+        if project.get("status") == "loaded"
+    ]
+
+    if not loaded_projects:
+        return None
+
+    if len(loaded_projects) > 1:
+        raise ValueError(
+            "More than one project is marked as loaded."
+        )
+
+    project = loaded_projects[0]
+
+    project_path = Path(
+        project["project_root"]
+    ).expanduser().resolve()
+
+    if not project_path.is_dir():
+        return None
+
+    return {
+        "project_id": project["project_id"],
+        "project_name": project["project_name"],
+        "project_root": str(project_path),
+        "status": project["status"],
+        "loaded_at": project.get("loaded_at"),
+        "last_scanned": project.get("last_scanned"),
+        "exists": project_path.is_dir()
+    }
+
+
+
+FUNCTION: resolve_active_project_path
+SIGNATURE: relative_path='.'
+IMPLEMENTATION:
+
+def resolve_active_project_path(relative_path="."):
+    """Resolve a path while restricting access to the active project."""
+
+    project = get_active_project()
+
+    if project is None:
+        return False, None, "No active project."
+
+    root = Path(project["project_root"]).resolve()
+
+    if not root.is_dir():
+        return False, None, "Active project directory is unavailable."
+
+    try:
+        requested = Path(relative_path)
+
+        if requested.is_absolute():
+            return False, None, "Absolute paths are not permitted."
+
+        if ".." in requested.parts:
+            return False, None, "Parent-directory traversal is not permitted."
+
+        target = (root / requested).resolve(strict=True)
+
+        try:
+            target.relative_to(root)
+        except ValueError:
+            return False, None, "Requested path is outside the active project."
+
+        return True, target, "Project access granted."
+
+    except FileNotFoundError:
+        return False, None, "Requested path does not exist."
+
+    except (OSError, ValueError) as error:
+        return False, None, f"Path validation failed: {error}"
+
+
+
+FUNCTION: select_active_project_file
+SIGNATURE: relative_path
+IMPLEMENTATION:
+
+def select_active_project_file(relative_path):
+    """Select an existing file using a path relative to the active project."""
+    allowed, target, message = resolve_active_project_path(relative_path)
+
+    if not allowed:
+        return False, None, message
+
+    if not target.is_file():
+        return False, None, "Requested path is not a file."
+
+    return True, target, "Project file selected."
+
+
+
+MISSING FUNCTIONS: []
+
+
+===========================================================================
+bridge/file_reader.py
+===========================================================================
+
+
+FUNCTION: is_supported_text_file
+SIGNATURE: file_path
+IMPLEMENTATION:
+
+def is_supported_text_file(file_path):
+    """
+    Check whether a file format is supported for text reading.
+
+    This checks file type only. Security exclusions and size
+    restrictions will be applied by the reader.
+    """
+
+    path = Path(file_path)
+    filename = path.name.lower()
+
+    if filename in READABLE_SPECIAL_FILENAMES:
+        return True
+
+    return path.suffix.lower() in READABLE_EXTENSIONS
+
+
+
+FUNCTION: read_text_file
+SIGNATURE: file_path
+IMPLEMENTATION:
+
+def read_text_file(file_path):
+    """
+    Read a permitted text file without modifying the original.
+
+    Returns a structured result instead of crashing on errors.
+    """
+
+    path = Path(file_path)
+
+    if is_secret_file(path):
+        return {
+            "success": False,
+            "content": None,
+            "encoding": None,
+            "error": "File excluded because it may contain secrets."
+        }
+
+    if not is_supported_text_file(path):
+        return {
+            "success": False,
+            "content": None,
+            "encoding": None,
+            "error": "Unsupported file type."
+        }
+
+    try:
+        if path.stat().st_size > MAX_FILE_SIZE_BYTES:
+            return {
+                "success": False,
+                "content": None,
+                "encoding": None,
+                "error": "File exceeds the 1 MiB size limit."
+            }
+
+        content, encoding = decode_text_bytes(path.read_bytes())
+
+        return {
+            "success": True,
+            "content": content,
+            "encoding": encoding,
+            "error": None
+        }
+
+    except FileNotFoundError:
+        error_message = "File does not exist."
+
+    except PermissionError:
+        error_message = "Permission denied. File cannot be accessed."
+
+    except UnicodeError:
+        error_message = "File encoding is not supported."
+
+    except OSError:
+        error_message = "An operating-system error prevented file access."
+
+    return {
+        "success": False,
+        "content": None,
+        "encoding": None,
+        "error": error_message
+    }
+
+
+
+FUNCTION: is_secret_file
+SIGNATURE: file_path
+IMPLEMENTATION:
+
+def is_secret_file(file_path):
+    """Return True when a file path matches a secret exclusion."""
+
+    from fnmatch import fnmatch
+
+    path = Path(file_path)
+
+    if any(part.lower() in SECRET_DIRECTORIES for part in path.parts):
+        return True
+
+    filename = path.name.lower()
+
+    return any(
+        fnmatch(filename, pattern)
+        for pattern in SECRET_FILENAME_PATTERNS
+    )
+
+
+
+FUNCTION: validate_readable_file
+SIGNATURE: file_path
+IMPLEMENTATION:
+
+def validate_readable_file(file_path):
+    """Confirm that a selected file is permitted for text reading."""
+
+    path = Path(file_path)
+
+    if not path.is_file():
+        return False, "Requested path is not a file."
+
+    if is_secret_file(path):
+        return False, "File access is blocked because it may contain secrets."
+
+    if not is_supported_text_file(path):
+        return False, "Unsupported file type. This reader supports text files."
+
+    return True, "File is permitted for reading."
+
+
+
+FUNCTION: read_text_file_chunk
+SIGNATURE: file_path, start_line=1, max_lines=500
+IMPLEMENTATION:
+
+def read_text_file_chunk(file_path, start_line=1, max_lines=500):
+    """
+    Read a bounded range of lines without loading the entire file.
+
+    Line numbering starts at 1. Original line endings are preserved.
+    """
+
+    from itertools import islice
+
+    path = Path(file_path)
+
+    if not path.is_file():
+        return {
+            "success": False,
+            "content": None,
+            "encoding": None,
+            "start_line": start_line,
+            "end_line": None,
+            "has_more": False,
+            "error": "File does not exist."
+        }
+
+    if is_secret_file(path):
+        return {
+            "success": False,
+            "content": None,
+            "encoding": None,
+            "start_line": start_line,
+            "end_line": None,
+            "has_more": False,
+            "error": "File excluded because it may contain secrets."
+        }
+
+    if not is_supported_text_file(path):
+        return {
+            "success": False,
+            "content": None,
+            "encoding": None,
+            "start_line": start_line,
+            "end_line": None,
+            "has_more": False,
+            "error": "Unsupported file type."
+        }
+
+    if (
+        not isinstance(start_line, int)
+        or isinstance(start_line, bool)
+        or start_line < 1
+        or not isinstance(max_lines, int)
+        or isinstance(max_lines, bool)
+        or max_lines < 1
+    ):
+        return {
+            "success": False,
+            "content": None,
+            "encoding": None,
+            "start_line": start_line,
+            "end_line": None,
+            "has_more": False,
+            "error": "Invalid line range."
+        }
+
+    try:
+        encoding = detect_file_encoding(path)
+
+        with path.open(
+            "r",
+            encoding=encoding,
+            errors="strict",
+            newline=""
+        ) as file:
+            selected = list(islice(file, start_line - 1, start_line - 1 + max_lines + 1))
+
+        has_more = len(selected) > max_lines
+        selected = selected[:max_lines]
+
+        return {
+            "success": True,
+            "content": "".join(selected),
+            "encoding": encoding,
+            "start_line": start_line,
+            "end_line": start_line + len(selected) - 1 if selected else None,
+            "has_more": has_more,
+            "error": None
+        }
+
+    except FileNotFoundError:
+        error_message = "File does not exist."
+    except PermissionError:
+        error_message = "Permission denied. File cannot be accessed."
+    except UnicodeError:
+        error_message = "File encoding is not supported."
+    except OSError:
+        error_message = "An operating-system error prevented file access."
+
+    return {
+        "success": False,
+        "content": None,
+        "encoding": None,
+        "start_line": start_line,
+        "end_line": None,
+        "has_more": False,
+        "error": error_message
+    }
+
+
+
+MISSING FUNCTIONS: []
+
+
+===========================================================================
+bridge/api/routes.py
+===========================================================================
+
+
+FUNCTION: retrieve_project_hierarchy
+SIGNATURE: 
+IMPLEMENTATION:
+
+def retrieve_project_hierarchy():
+    """Retrieve the active project's complete permitted hierarchy."""
+
+    project = get_active_project()
+
+    if project is None:
+        raise HTTPException(status_code=404, detail="No active project.")
+
+    allowed, root, message = resolve_active_project_path(".")
+
+    if not allowed:
+        status_code = (
+            403
+            if "not permitted" in message or "outside" in message
+            else 404
+        )
+        raise HTTPException(status_code=status_code, detail=message)
+
+    if not root.is_dir():
+        raise HTTPException(
+            status_code=404,
+            detail="Active project directory is unavailable."
+        )
+
+    hierarchy = build_project_hierarchy(
+        root,
+        project.get("project_name") or root.name
+    )
+
+    return success_response(
+        {
+            "project_id": project["project_id"],
+            "project_name": project.get("project_name") or root.name,
+            "hierarchy": hierarchy,
+        },
+        "Project hierarchy retrieved."
+    )
+
+
+
+FUNCTION: retrieve_project_files
+SIGNATURE: 
+IMPLEMENTATION:
+
+def retrieve_project_files():
+    """List project files that can safely be exposed to the chatbot."""
+
+    project = get_active_project()
+
+    if project is None:
+        raise HTTPException(status_code=404, detail="No active project.")
+
+    allowed, root, message = resolve_active_project_path(".")
+
+    if not allowed:
+        status_code = 403 if "not permitted" in message or "outside" in message else 404
+        raise HTTPException(status_code=status_code, detail=message)
+
+    metadata = {
+        item["path"]: item
+        for item in capture_file_metadata(root)
+    }
+
+    files = []
+
+    for relative_path in discover_files(root):
+        file_path = root / relative_path
+
+        # Exclude credentials and private material, not ordinary project files.
+        if is_secret_file(file_path):
+            continue
+
+        info = metadata.get(relative_path, {})
+
+        extension = detect_file_extension(file_path)
+        language = identify_programming_language(file_path)
+        configuration_format = identify_configuration_format(file_path)
+        category = identify_file_category(file_path)
+
+        format_name = (
+            language
+            or configuration_format
+            or (extension.lstrip(".").upper() if extension else Path(file_path).name)
+        )
+
+        files.append({
+            "path": relative_path,
+            "size_bytes": info.get("size_bytes"),
+            "modified_at": info.get("modified_at"),
+            "extension": extension,
+            "format": format_name,
+            "category": category,
+            "programming_language": language,
+            "configuration_format": configuration_format,
+            "is_binary": is_binary_file(file_path),
+            "readable": is_supported_text_file(file_path),
+        })
+
+    return success_response(
+        {
+            "project_id": project["project_id"],
+            "count": len(files),
+            "files": files,
+        },
+        "Project files retrieved."
+    )
+
+
+
+FUNCTION: retrieve_project_file
+SIGNATURE: path: str=Query(..., min_length=1)
+IMPLEMENTATION:
+
+def retrieve_project_file(path: str = Query(..., min_length=1)):
+    """Read one permitted text file so the chatbot can inspect its contents."""
+
+    project = get_active_project()
+
+    if project is None:
+        raise HTTPException(status_code=404, detail="No active project.")
+
+    allowed, resolved_path, message = select_active_project_file(path)
+
+    if not allowed:
+        status_code = 403 if "not permitted" in message or "outside" in message else 404
+        raise HTTPException(status_code=status_code, detail=message)
+
+    permitted, validation_message = validate_readable_file(resolved_path)
+
+    if not permitted:
+        if "secret" in validation_message.lower():
+            status_code = 403
+        elif "unsupported" in validation_message.lower():
+            status_code = 415
+        else:
+            status_code = 404
+
+        raise HTTPException(
+            status_code=status_code,
+            detail=validation_message
+        )
+
+    result = read_text_file(resolved_path)
+
+    if not result["success"]:
+        error_message = result["error"] or "File could not be read."
+
+        if "1 MiB size limit" in error_message:
+            status_code = 413
+        elif "secret" in error_message.lower():
+            status_code = 403
+        elif "does not exist" in error_message.lower():
+            status_code = 404
+        elif "Permission denied" in error_message:
+            status_code = 403
+        else:
+            status_code = 422
+
+        raise HTTPException(status_code=status_code, detail=error_message)
+
+    return success_response(
+        {
+            "project_id": project["project_id"],
+            "path": path,
+            "encoding": result["encoding"],
+            "content": result["content"],
+        },
+        "Project file retrieved."
+    )
+
+
+
+FUNCTION: retrieve_project_overview
+SIGNATURE: 
+IMPLEMENTATION:
+
+def retrieve_project_overview():
+    """Return a concise, safe overview of the active project."""
+
+    project = get_active_project()
+
+    if project is None:
+        raise HTTPException(
+            status_code=404,
+            detail="No active project."
+        )
+
+    allowed, root, message = resolve_active_project_path(".")
+
+    if not allowed:
+        status_code = (
+            403
+            if "not permitted" in message or "outside" in message
+            else 404
+        )
+        raise HTTPException(status_code=status_code, detail=message)
+
+    if not root.is_dir():
+        raise HTTPException(
+            status_code=404,
+            detail="Active project directory is unavailable."
+        )
+
+    hierarchy = build_project_hierarchy(
+        root,
+        project.get("project_name") or root.name
+    )
+
+    directory_count = 0
+    file_count = 0
+    readable_file_count = 0
+    unreadable_file_count = 0
+
+    def inspect_node(node):
+        nonlocal directory_count
+        nonlocal file_count
+        nonlocal readable_file_count
+        nonlocal unreadable_file_count
+
+        for child in node.get("children", []):
+            if child["type"] == "directory":
+                directory_count += 1
+                inspect_node(child)
+            elif child["type"] == "file":
+                file_count += 1
+                if child.get("readable", False):
+                    readable_file_count += 1
+                else:
+                    unreadable_file_count += 1
+
+    inspect_node(hierarchy)
+
+    top_level_items = [
+        {
+            "name": child["name"],
+            "type": child["type"],
+            "path": child["path"],
+            **(
+                {"readable": child["readable"]}
+                if child["type"] == "file"
+                else {}
+            ),
+        }
+        for child in hierarchy["children"]
+    ]
+
+    return success_response(
+        {
+            "project": {
+                "project_id": project["project_id"],
+                "project_name": project.get("project_name") or root.name,
+                "status": project.get("status"),
+                "loaded_at": project.get("loaded_at"),
+                "last_scanned": project.get("last_scanned"),
+                "exists": root.is_dir(),
+            },
+            "structure": {
+                "directory_count": directory_count,
+                "file_count": file_count,
+                "readable_file_count": readable_file_count,
+                "unreadable_file_count": unreadable_file_count,
+                "top_level_item_count": len(top_level_items),
+                "top_level_items": top_level_items,
+            },
+        },
+        "Project overview retrieved."
+    )
+
+
+
+MISSING FUNCTIONS: []
+
+
+ALL FUNCTIONS: bridge/project_loader.py
+
+validate_project_directoryproject_path
+
+select_project_directoryproject_path
+
+generate_project_id
+
+load_project_registry
+
+save_project_registryregistry
+
+register_projectproject_path
+
+unload_projectproject_id
+
+get_active_project
+
+resolve_active_project_pathrelative_path='.'
+
+update_project_last_scannedproject_id
+
+select_active_project_filerelative_path
+
+
+ALL FUNCTIONS: bridge/file_reader.py
+
+is_supported_text_filefile_path
+
+read_text_filefile_path
+
+decode_text_bytesdata
+
+is_secret_filefile_path
+
+validate_readable_filefile_path
+
+detect_file_encodingfile_path
+
+read_text_file_chunkfile_path, start_line=1, max_lines=500

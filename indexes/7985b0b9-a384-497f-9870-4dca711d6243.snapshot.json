@@ -1,0 +1,434 @@
+{
+    "directories": [
+        "--help",
+        "--help/.xynyd-agent",
+        "--help/.xynyd-agent/state",
+        "--help/.xynyd-agent/state/Groq_batches",
+        ".xynyd-agent",
+        ".xynyd-agent/state",
+        ".xynyd-agent/state/gemini_batches",
+        "contracts",
+        "core",
+        "management",
+        "management/semantic",
+        "touch",
+        "touch/hndshk",
+        "touch/protocol"
+    ],
+    "files": [
+        {
+            "path": ".env",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 224,
+            "modified_at": "2026-10-31T15:34:29.228070+00:00",
+            "error": null
+        },
+        {
+            "path": ".gitignore",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 268,
+            "modified_at": "2026-09-28T04:28:00.193706+00:00",
+            "error": null
+        },
+        {
+            "path": ".xynyd-agent/dpnd.md",
+            "category": "documentation",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 190,
+            "modified_at": "2026-10-31T12:28:48.209059+00:00",
+            "error": null
+        },
+        {
+            "path": ".xynyd-agent/ff.md",
+            "category": "documentation",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 40907,
+            "modified_at": "2026-10-31T12:06:43.626055+00:00",
+            "error": null
+        },
+        {
+            "path": ".xynyd-agent/rel.md",
+            "category": "documentation",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 99,
+            "modified_at": "2026-10-31T12:06:43.627051+00:00",
+            "error": null
+        },
+        {
+            "path": ".xynyd-agent/t.md",
+            "category": "documentation",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 1288,
+            "modified_at": "2026-10-31T12:28:48.207059+00:00",
+            "error": null
+        },
+        {
+            "path": "ai_engine.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 11769,
+            "modified_at": "2026-10-31T12:27:14.708331+00:00",
+            "error": null
+        },
+        {
+            "path": "contracts/intents.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 3165,
+            "modified_at": "2026-09-22T12:09:35.058055+00:00",
+            "error": null
+        },
+        {
+            "path": "contracts/prompt.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 4490,
+            "modified_at": "2026-09-25T18:28:59.051655+00:00",
+            "error": null
+        },
+        {
+            "path": "contracts/set_content.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 330,
+            "modified_at": "2026-09-22T12:09:57.870747+00:00",
+            "error": null
+        },
+        {
+            "path": "core/__init__.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-09-19T10:31:55.187431+00:00",
+            "error": null
+        },
+        {
+            "path": "core/constants.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 124,
+            "modified_at": "2026-09-23T13:40:05.821187+00:00",
+            "error": null
+        },
+        {
+            "path": "debug_rel.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 1403,
+            "modified_at": "2026-10-31T12:13:39.649118+00:00",
+            "error": null
+        },
+        {
+            "path": "debug_repair.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 275,
+            "modified_at": "2026-10-31T12:27:36.028480+00:00",
+            "error": null
+        },
+        {
+            "path": "litellm_bridge.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 6980,
+            "modified_at": "2026-10-31T12:28:23.181318+00:00",
+            "error": null
+        },
+        {
+            "path": "litellm_proxy.err",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 1033,
+            "modified_at": "2026-10-31T13:30:24.710858+00:00",
+            "error": null
+        },
+        {
+            "path": "litellm_proxy.out",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 826,
+            "modified_at": "2026-10-31T13:30:24.239586+00:00",
+            "error": null
+        },
+        {
+            "path": "litellm_proxy.yaml",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": "YAML",
+            "size_bytes": 3317,
+            "modified_at": "2026-10-31T15:40:03.287344+00:00",
+            "error": null
+        },
+        {
+            "path": "main.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 721,
+            "modified_at": "2026-10-30T07:37:08.634362+00:00",
+            "error": null
+        },
+        {
+            "path": "management/__init__.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-09-25T18:11:08.164186+00:00",
+            "error": null
+        },
+        {
+            "path": "management/chatgpt_execute.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 17714,
+            "modified_at": "2026-10-03T12:11:53.605557+00:00",
+            "error": null
+        },
+        {
+            "path": "management/create_plan.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 1551,
+            "modified_at": "2026-09-27T23:14:33.897548+00:00",
+            "error": null
+        },
+        {
+            "path": "management/dependencies.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 7582,
+            "modified_at": "2026-09-25T23:41:15.574345+00:00",
+            "error": null
+        },
+        {
+            "path": "management/execute.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 4144,
+            "modified_at": "2026-09-28T00:04:10.638529+00:00",
+            "error": null
+        },
+        {
+            "path": "management/fix_step.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 426,
+            "modified_at": "2026-09-27T23:27:52.377600+00:00",
+            "error": null
+        },
+        {
+            "path": "management/gemini_batch_planner.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 27731,
+            "modified_at": "2026-09-28T04:06:41.958856+00:00",
+            "error": null
+        },
+        {
+            "path": "management/gemini_execute.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 21712,
+            "modified_at": "2026-09-26T01:17:19.838494+00:00",
+            "error": null
+        },
+        {
+            "path": "management/gemini_usage.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 2365,
+            "modified_at": "2026-09-26T00:47:42.158991+00:00",
+            "error": null
+        },
+        {
+            "path": "management/index_one.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 1235,
+            "modified_at": "2026-10-03T14:25:20.319615+00:00",
+            "error": null
+        },
+        {
+            "path": "management/initialization.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 3784,
+            "modified_at": "2026-10-31T11:58:41.859650+00:00",
+            "error": null
+        },
+        {
+            "path": "management/opencode_execute.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 3709,
+            "modified_at": "2026-10-03T14:38:42.803511+00:00",
+            "error": null
+        },
+        {
+            "path": "management/plan.md",
+            "category": "documentation",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 815,
+            "modified_at": "2026-10-31T11:46:47.219217+00:00",
+            "error": null
+        },
+        {
+            "path": "management/scanner.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 1544,
+            "modified_at": "2026-09-25T23:36:09.334023+00:00",
+            "error": null
+        },
+        {
+            "path": "management/semantic/definitions.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 1316,
+            "modified_at": "2026-10-03T11:19:02.235892+00:00",
+            "error": null
+        },
+        {
+            "path": "management/semantic_schema.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 3893,
+            "modified_at": "2026-09-26T00:40:21.815627+00:00",
+            "error": null
+        },
+        {
+            "path": "management/source_index.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 5632,
+            "modified_at": "2026-09-26T00:07:00.771235+00:00",
+            "error": null
+        },
+        {
+            "path": "management/source_marker.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 5192,
+            "modified_at": "2026-10-03T14:25:12.084945+00:00",
+            "error": null
+        },
+        {
+            "path": "management/step.md",
+            "category": "documentation",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 291,
+            "modified_at": "2026-10-31T11:46:47.220526+00:00",
+            "error": null
+        },
+        {
+            "path": "opencode.json",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": "JSON",
+            "size_bytes": 239,
+            "modified_at": "2026-10-31T14:00:29.208352+00:00",
+            "error": null
+        },
+        {
+            "path": "pyproject.toml",
+            "category": "configuration",
+            "language": null,
+            "configuration_format": "TOML",
+            "size_bytes": 359,
+            "modified_at": "2026-10-31T10:54:36.957114+00:00",
+            "error": null
+        },
+        {
+            "path": "start_litellm_proxy.ps1",
+            "category": "script",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 1018,
+            "modified_at": "2026-10-31T15:37:31.805549+00:00",
+            "error": null
+        },
+        {
+            "path": "test_litellm_e2e.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 447,
+            "modified_at": "2026-10-31T10:57:30.149616+00:00",
+            "error": null
+        },
+        {
+            "path": "test_management_flow.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 245,
+            "modified_at": "2026-10-31T11:59:23.549267+00:00",
+            "error": null
+        },
+        {
+            "path": "touch/__init__.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-09-19T10:31:55.190430+00:00",
+            "error": null
+        },
+        {
+            "path": "touch/hndshk/__init__.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 1645,
+            "modified_at": "2026-09-24T16:33:18.202148+00:00",
+            "error": null
+        },
+        {
+            "path": "touch/protocol/__init__.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 0,
+            "modified_at": "2026-09-19T10:31:55.192431+00:00",
+            "error": null
+        }
+    ]
+}

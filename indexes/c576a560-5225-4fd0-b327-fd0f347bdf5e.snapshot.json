@@ -101,8 +101,8 @@
             "category": "source_code",
             "language": "Python",
             "configuration_format": null,
-            "size_bytes": 26106,
-            "modified_at": "2026-12-10T05:19:44.982769+00:00",
+            "size_bytes": 27292,
+            "modified_at": "2026-12-10T05:54:51.562751+00:00",
             "error": null
         },
         {
@@ -211,6 +211,15 @@
             "configuration_format": null,
             "size_bytes": 13003,
             "modified_at": "2026-12-08T10:58:24.848538+00:00",
+            "error": null
+        },
+        {
+            "path": "bridge/api/routes.py.before_project_links",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 26106,
+            "modified_at": "2026-12-10T05:19:44.982769+00:00",
             "error": null
         },
         {
@@ -345,7 +354,7 @@
             "language": null,
             "configuration_format": "JSON",
             "size_bytes": 1071,
-            "modified_at": "2026-12-10T05:26:12.226460+00:00",
+            "modified_at": "2026-12-10T06:19:35.189322+00:00",
             "error": null
         },
         {
@@ -412,6 +421,15 @@
             "error": null
         },
         {
+            "path": "frontend/api/browse.js",
+            "category": "source_code",
+            "language": "JavaScript",
+            "configuration_format": null,
+            "size_bytes": 1340,
+            "modified_at": "2026-12-10T05:54:51.563747+00:00",
+            "error": null
+        },
+        {
             "path": "frontend/api/content.js",
             "category": "source_code",
             "language": "JavaScript",
@@ -436,6 +454,15 @@
             "configuration_format": null,
             "size_bytes": 2503,
             "modified_at": "2026-12-10T03:55:52.962214+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/api/source.js",
+            "category": "source_code",
+            "language": "JavaScript",
+            "configuration_format": null,
+            "size_bytes": 1347,
+            "modified_at": "2026-12-10T05:54:51.564747+00:00",
             "error": null
         },
         {
@@ -497,6 +524,15 @@
             "category": "stylesheet",
             "language": null,
             "configuration_format": null,
+            "size_bytes": 6272,
+            "modified_at": "2026-12-10T05:54:51.575752+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/src/App.css.before_project_links",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
             "size_bytes": 5977,
             "modified_at": "2026-12-09T08:02:59.595363+00:00",
             "error": null
@@ -506,8 +542,8 @@
             "category": "source_code",
             "language": "TypeScript",
             "configuration_format": null,
-            "size_bytes": 8438,
-            "modified_at": "2026-12-09T13:44:22.301124+00:00",
+            "size_bytes": 8632,
+            "modified_at": "2026-12-10T05:54:51.574752+00:00",
             "error": null
         },
         {
@@ -517,6 +553,15 @@
             "configuration_format": null,
             "size_bytes": 8333,
             "modified_at": "2026-12-09T08:02:59.594362+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/src/App.tsx.before_project_links",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 8438,
+            "modified_at": "2026-12-09T13:44:22.301124+00:00",
             "error": null
         },
         {
@@ -614,8 +659,8 @@
             "category": "configuration",
             "language": null,
             "configuration_format": "JSON",
-            "size_bytes": 308,
-            "modified_at": "2026-12-10T04:35:01.660803+00:00",
+            "size_bytes": 780,
+            "modified_at": "2026-12-10T05:54:51.565750+00:00",
             "error": null
         },
         {
@@ -625,6 +670,15 @@
             "configuration_format": null,
             "size_bytes": 209,
             "modified_at": "2026-12-10T04:35:01.659801+00:00",
+            "error": null
+        },
+        {
+            "path": "frontend/vercel.json.before_project_links",
+            "category": "unknown",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 308,
+            "modified_at": "2026-12-10T04:35:01.660803+00:00",
             "error": null
         },
         {
@@ -659,8 +713,8 @@
             "category": "configuration",
             "language": null,
             "configuration_format": "JSON",
-            "size_bytes": 31391,
-            "modified_at": "2026-12-10T05:26:12.229455+00:00",
+            "size_bytes": 33315,
+            "modified_at": "2026-12-10T06:19:35.193329+00:00",
             "error": null
         },
         {

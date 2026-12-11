@@ -1,6 +1,6 @@
 {
     "schema_version": 1,
-    "indexed_at": "2026-12-09T08:04:37.627723+00:00",
+    "indexed_at": "2026-12-11T05:34:42.605318+00:00",
     "project": {
         "project_id": "91376f03-9546-4daf-befe-28949dde1dbf",
         "project_name": "cyclecare",
@@ -8,7 +8,10 @@
     },
     "directories": [
         "app",
+        "docs",
         "readme.md",
+        "scripts",
+        "tests",
         "app/backend",
         "app/database",
         "app/gui",
@@ -46,8 +49,8 @@
             "category": "documentation",
             "language": null,
             "configuration_format": null,
-            "size_bytes": 22,
-            "modified_at": "2026-11-05T22:41:38.043665+00:00",
+            "size_bytes": 97,
+            "modified_at": "2026-12-10T12:12:40.818827+00:00",
             "error": null
         },
         {
@@ -91,8 +94,8 @@
             "category": "source_code",
             "language": "Python",
             "configuration_format": null,
-            "size_bytes": 184,
-            "modified_at": "2026-12-02T18:15:22.572355+00:00",
+            "size_bytes": 165,
+            "modified_at": "2026-12-10T12:12:39.712962+00:00",
             "error": null
         },
         {
@@ -109,8 +112,8 @@
             "category": "source_code",
             "language": "Python",
             "configuration_format": null,
-            "size_bytes": 381,
-            "modified_at": "2026-12-06T06:15:00.516776+00:00",
+            "size_bytes": 756,
+            "modified_at": "2026-12-10T14:37:10.786201+00:00",
             "error": null
         },
         {
@@ -127,8 +130,26 @@
             "category": "source_code",
             "language": "Python",
             "configuration_format": null,
-            "size_bytes": 517,
-            "modified_at": "2026-12-06T06:14:02.294291+00:00",
+            "size_bytes": 1585,
+            "modified_at": "2026-12-10T14:43:17.067643+00:00",
+            "error": null
+        },
+        {
+            "path": "app/backend/api/profile.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 2288,
+            "modified_at": "2026-12-10T14:36:52.126036+00:00",
+            "error": null
+        },
+        {
+            "path": "app/backend/api/tracker.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 658,
+            "modified_at": "2026-12-10T14:36:55.306456+00:00",
             "error": null
         },
         {
@@ -138,6 +159,15 @@
             "configuration_format": null,
             "size_bytes": 0,
             "modified_at": "2026-12-06T01:49:04.187107+00:00",
+            "error": null
+        },
+        {
+            "path": "app/backend/core/auth.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 1399,
+            "modified_at": "2026-12-10T14:40:15.237569+00:00",
             "error": null
         },
         {
@@ -172,8 +202,17 @@
             "category": "source_code",
             "language": "Python",
             "configuration_format": null,
-            "size_bytes": 433,
-            "modified_at": "2026-12-06T06:13:10.258883+00:00",
+            "size_bytes": 1075,
+            "modified_at": "2026-12-10T14:42:56.410707+00:00",
+            "error": null
+        },
+        {
+            "path": "app/backend/schemas/profile.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 5548,
+            "modified_at": "2026-12-10T14:35:14.606495+00:00",
             "error": null
         },
         {
@@ -190,8 +229,35 @@
             "category": "source_code",
             "language": "Python",
             "configuration_format": null,
-            "size_bytes": 1372,
-            "modified_at": "2026-12-06T06:10:11.263279+00:00",
+            "size_bytes": 2882,
+            "modified_at": "2026-12-10T14:43:11.163355+00:00",
+            "error": null
+        },
+        {
+            "path": "app/backend/services/oauth_service.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 1858,
+            "modified_at": "2026-12-10T12:11:25.164381+00:00",
+            "error": null
+        },
+        {
+            "path": "app/backend/services/profile_service.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 11218,
+            "modified_at": "2026-12-10T14:36:15.613577+00:00",
+            "error": null
+        },
+        {
+            "path": "app/backend/services/tracker_service.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 5178,
+            "modified_at": "2026-12-10T14:36:36.291880+00:00",
             "error": null
         },
         {
@@ -204,12 +270,48 @@
             "error": null
         },
         {
+            "path": "app/gui/api_client.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 1951,
+            "modified_at": "2026-12-10T14:43:57.299788+00:00",
+            "error": null
+        },
+        {
+            "path": "app/gui/auth_gui.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 12771,
+            "modified_at": "2026-12-10T15:29:38.008163+00:00",
+            "error": null
+        },
+        {
             "path": "app/gui/cycle_gui.py",
             "category": "source_code",
             "language": "Python",
             "configuration_format": null,
-            "size_bytes": 12697,
-            "modified_at": "2026-11-09T18:46:54.832032+00:00",
+            "size_bytes": 12694,
+            "modified_at": "2026-12-10T14:56:02.961315+00:00",
+            "error": null
+        },
+        {
+            "path": "app/gui/dashboard_gui.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 11397,
+            "modified_at": "2026-12-10T14:55:05.522747+00:00",
+            "error": null
+        },
+        {
+            "path": "app/gui/onboarding_gui.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 23330,
+            "modified_at": "2026-12-10T14:48:41.299932+00:00",
             "error": null
         },
         {
@@ -235,8 +337,8 @@
             "category": "source_code",
             "language": "Python",
             "configuration_format": null,
-            "size_bytes": 1858,
-            "modified_at": "2026-11-09T13:46:40.976299+00:00",
+            "size_bytes": 1855,
+            "modified_at": "2026-12-10T14:56:02.962312+00:00",
             "error": null
         },
         {
@@ -253,8 +355,8 @@
             "category": "source_code",
             "language": "Python",
             "configuration_format": null,
-            "size_bytes": 2322,
-            "modified_at": "2026-11-09T17:32:56.344900+00:00",
+            "size_bytes": 2319,
+            "modified_at": "2026-12-10T14:56:02.963314+00:00",
             "error": null
         },
         {
@@ -280,8 +382,8 @@
             "category": "source_code",
             "language": "Python",
             "configuration_format": null,
-            "size_bytes": 2835,
-            "modified_at": "2026-11-09T18:46:44.763913+00:00",
+            "size_bytes": 2832,
+            "modified_at": "2026-12-10T14:56:02.964307+00:00",
             "error": null
         },
         {
@@ -291,6 +393,51 @@
             "configuration_format": null,
             "size_bytes": 0,
             "modified_at": "2026-11-09T17:03:22.327249+00:00",
+            "error": null
+        },
+        {
+            "path": "docs/REPRODUCTIVE_PROFILE.md",
+            "category": "documentation",
+            "language": null,
+            "configuration_format": null,
+            "size_bytes": 7607,
+            "modified_at": "2026-12-10T14:30:33.718528+00:00",
+            "error": null
+        },
+        {
+            "path": "scripts/migrate_profile.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 4523,
+            "modified_at": "2026-12-10T14:53:29.950464+00:00",
+            "error": null
+        },
+        {
+            "path": "scripts/test_e2e_flow.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 3187,
+            "modified_at": "2026-12-10T14:54:26.942233+00:00",
+            "error": null
+        },
+        {
+            "path": "tests/test_activation.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 1281,
+            "modified_at": "2026-12-10T14:53:56.143320+00:00",
+            "error": null
+        },
+        {
+            "path": "tests/test_cycle_math.py",
+            "category": "source_code",
+            "language": "Python",
+            "configuration_format": null,
+            "size_bytes": 1772,
+            "modified_at": "2026-12-10T14:54:08.979911+00:00",
             "error": null
         }
     ]

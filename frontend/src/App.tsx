@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import './App.css'
 import FileExplorer, { type FileNode } from './FileExplorer'
+import ChatPanel from './ChatPanel'
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
 
@@ -54,6 +55,7 @@ function App() {
   const [loadingProject, setLoadingProject] = useState(false)
   const [refreshing, setRefreshing] = useState(false)
   const [projectMessage, setProjectMessage] = useState('')
+  const [expandedPanel, setExpandedPanel] = useState<string | null>(null)
 
 
   const loadHierarchy = useCallback(async () => {
@@ -182,14 +184,27 @@ function App() {
         <div className="project-message">{projectMessage}</div>
       )}
 
-      <section className="workspace">
+      <section className={`workspace ${expandedPanel ? `expanded-${expandedPanel}` : ""}`}>
         <aside className="sidebar">
           <div className="sidebar-heading">
             <div>
               <span className="eyebrow">WORKSPACE</span>
               <h2>Project files</h2>
             </div>
-            <span className="file-count">{totalFiles}</span>
+            <div className="panel-heading-actions">
+              <span className="file-count">{totalFiles}</span>
+              <button
+                type="button"
+                className="panel-expand-button"
+                onClick={() => setExpandedPanel(
+                  expandedPanel === 'files' ? null : 'files'
+                )}
+                title="Expand file explorer"
+                aria-label="Expand file explorer"
+              >
+                {expandedPanel === 'files' ? '?' : '?'}
+              </button>
+            </div>
           </div>
 
           {root ? (
@@ -221,7 +236,20 @@ function App() {
               <span className="breadcrumb-separator">/</span>
               <strong>{selectedPath || 'File viewer'}</strong>
             </div>
-            <span className="viewer-label">READ ONLY</span>
+            <div className="panel-heading-actions">
+              <span className="viewer-label">READ ONLY</span>
+              <button
+                type="button"
+                className="panel-expand-button"
+                onClick={() => setExpandedPanel(
+                  expandedPanel === 'viewer' ? null : 'viewer'
+                )}
+                title="Expand file viewer"
+                aria-label="Expand file viewer"
+              >
+                {expandedPanel === 'viewer' ? '?' : '?'}
+              </button>
+            </div>
           </div>
 
           {loading ? (
@@ -259,6 +287,14 @@ function App() {
             </div>
           )}
         </section>
+
+        <ChatPanel
+          selectedPath={selectedPath}
+          expanded={expandedPanel === 'chat'}
+          onToggleExpand={() => setExpandedPanel(
+            expandedPanel === 'chat' ? null : 'chat'
+          )}
+        />
       </section>
 
       <footer className="statusbar">
