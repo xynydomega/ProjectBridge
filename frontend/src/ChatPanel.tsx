@@ -17,11 +17,27 @@ interface ChatResponse {
   success: boolean
   detail?: string
   message?: string
+  error?: string | {
+    code?: number
+    message?: string
+  } | null
   data?: {
     reply?: string
     model?: string
     context_files?: string[]
   }
+}
+
+function failureMessage(result: ChatResponse, status: number): string {
+  const nested =
+    typeof result.error === 'object' ? result.error?.message : result.error
+
+  return (
+    result.detail ||
+    nested ||
+    result.message ||
+    `Request failed (${status})`
+  )
 }
 
 export default function ChatPanel({
@@ -61,9 +77,7 @@ export default function ChatPanel({
       const result = await response.json() as ChatResponse
 
       if (!response.ok || !result.success) {
-        throw new Error(
-          result.detail || result.message || `Request failed (${response.status})`
-        )
+        throw new Error(failureMessage(result, response.status))
       }
 
       const reply = result.data?.reply
