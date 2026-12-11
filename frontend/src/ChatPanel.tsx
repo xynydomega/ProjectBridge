@@ -48,7 +48,7 @@ export default function ChatPanel({
     setSending(true)
 
     try {
-      const response = await fetch('/api/v1/ai/chat', {
+      const response = await fetch('/api/ai/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
